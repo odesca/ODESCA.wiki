@@ -1,4 +1,4 @@
-# How To Use
+# Getting Started
 
 To use ODESCA, it’s important to understand that object-oriented base. Because everything is made out of classes, you can use them in the console after creation. The data can be manipulated with the methods and the instances can be passed to functions. You find a detail information about the classes in the [ODESCA Class](https://github.com/odesca/ODESCA/wiki/ODESCA-Class) section 
 
