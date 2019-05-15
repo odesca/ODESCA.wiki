@@ -15,4 +15,4 @@ When this is written in your Command Window you successfully installed ODESCA.
 
 A more detail installation can be found in ODESCA\Documentation.
 
-Examples and more information how to use ODESCA can be found in the [How To Use](https://github.com/odesca/ODESCA/wiki/How-To-Use) section.
+Examples and more information how to use ODESCA can be found in the [Getting Started](https://github.com/odesca/ODESCA/wiki/Getting-Started) section.
