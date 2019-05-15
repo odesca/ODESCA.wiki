@@ -177,3 +177,15 @@ While adding a component its name is added to the names of the states, inputs, o
 This is necessary to prevent name conflict and to determine to which component the data belongs. 
 E.g.: if a component named “Sensor” with a state called “Temperature” is added to the system, the name of the state changes to “Sensor_Temperature”.
 Note that the properties of the component are copied to the system so a change to the instance of a component is not made to the corresponding equations in the system afterwards!
+
+If the system only contains one component the next step can be skipped. 
+
+Now that the system is filled with components, it is time to connect them by replacing the inputs with outputs or equations. To do so use the method 
+```Matlab
+connectInput(input, connection)
+``` 
+The argument “input” determines which input should be replaced. The argument “connection” is the thing the input is replaced with. It can either be the name of an output as a string or a symbolic expression containing numeric values and states, inputs and parameters used in the system. NOTE that it must not contain the input which should be replaced, obviously.
+E.g.: if you want to connect the input of the second RC element called “RC2_Voltage_in” with the output of the first RC element called “RC1_Voltage_out” you can use the following command:
+```Matlab
+sys.connectInput('RC2_Voltage_in', 'RC1_Voltage_out')
+``` 
