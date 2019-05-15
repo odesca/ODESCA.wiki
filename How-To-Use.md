@@ -5,7 +5,7 @@ To use ODESCA, it’s important to understand that object-oriented base. Because
 The workflow in a new project typically follows these steps:
 *	[Creating the components](#Creation-of-a-custom-component) (if not already created in other projects or as standard components)
 *	[Creating instances of the components and parameterize them](#Creating-instances-of-the-components-and-parameterize-them)
-*	Creating system and connecting all components
+*	[Creating system and connecting all components](#Create-a-system-and-connect-all-components)
 *	Analyzing the system mathematically (and creating a model of it)
 
 In the following sections the three steps are described in more detail with examples.
@@ -121,4 +121,59 @@ For a detailed example on how a component may look like, see the example “Exam
 
 # Creating instances of the components and parameterize them
 
-After the creation of the custom component class files, instances of these classes can be created. These instances can be modified and parameterized before they are added to a system. 
+After the creation of the custom component class files, instances of these classes can be created. In a new skript called "RCSystem" these instances can be modified and parameterized before they are added to a system.
+
+```Matlab
+RC = RCelement('RC1')
+```
+
+If the custom component has construction parameters (like the nodes of a pipe) these construction parameters have to be set to numeric values before any other action can be made to the instance of the component. To set the construction parameters use the method 
+
+```Matlab
+setConstructionParam(paramName, value
+```
+After all construction parameters have been set, component will be filled with the states, inputs, outputs, parameters and equations. For this purpose, a method called 
+```Matlab
+tryCalculateEquations 
+``` 
+is called internally, which checks, if the equations are created correctly in the class. If a component does not have construction parameters, the component will be filled when an instance of it is created.
+
+After the equations have been calculated the component can be modified in different ways. The parameters can be set with values, the position of the inputs and outputs can be changed, the name of the component can be changed and parameters can be set as inputs. 
+```Matlab
+RC.setParam('Resistance', 5)
+RC.setParam('Capacity', 50)
+``` 
+An easy way to store different configurations of a component is to create a function which creates and parameterizes the component and returns it afterwards. If this function is stored in a folder which is called “+COMPONENTNAME” the function can be called by COMPONENTNAME.Function() name. The behavior is similar to a static method which creates a new parameterized version of the component. The “+”-Operator of the folder creates a new namespace. For an example see the folder “Examples/Components/Examples/+ExamplePipe”. Inside the file the concept is explained in detail. 
+
+The components can be added to a system described in the following chapter. If one component should be added multiple times to a system with slightly different parameters (E.g.: a system could have multiple pipes with different length or radius), the component can either be copied and the copy can be modified or one component can be used and the parameters are changed between the times the component is added to a system. 
+
+Note that a change made to a component after it was added to a system is not made to the equations of the system because the content of the component is copied to the system.
+
+
+# Create a system and connect all components
+
+To connect components, create models and analyze the equations, a system is needed. So first of all, a new instance of the class ODESCA_System has to be created. To do so call the constructor in this way by using the command 
+```Matlab
+ODESCA_System(name, comp)
+``` 
+ You can now use the arguments “name” and “comp” to specify the name of the system and the first component added to it or you can just create an empty system.
+```Matlab
+sys = ODESCA_System(RCsystem, RC)
+``` 
+After creating a new system, components can be added by using the 
+```Matlab
+addComponent(comp) 
+``` 
+method. You have to pass the component which should be added to the system as an argument of this method. It is not possible to add a component with the same name as a component already added to the system. Note that all construction parameters the component might have must be set before adding the component. Otherwise the component cannot be added to the system because of the equations cannot be created.
+```Matlab
+RC.setName('RC2')
+ 
+sys.addComponent(RC)
+
+sys.setParam('RC2_Resistance', 2)
+sys.setParam('RC2_Capacity', 20) 
+``` 
+While adding a component its name is added to the names of the states, inputs, outputs and parameters.
+This is necessary to prevent name conflict and to determine to which component the data belongs. 
+E.g.: if a component named “Sensor” with a state called “Temperature” is added to the system, the name of the state changes to “Sensor_Temperature”.
+Note that the properties of the component are copied to the system so a change to the instance of a component is not made to the corresponding equations in the system afterwards!
