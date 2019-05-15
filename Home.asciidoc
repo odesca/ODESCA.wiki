@@ -7,9 +7,9 @@ For Model-based control algorithm development and algorithm parameterization, al
 To ensure uniform modeling and a simple way of working with differential equations, the tool ODESCA was created to fill the gap of modeling and analysis of ordinary differential equation systems in MATLAB. (It purpose is to made the process of forming a plesent system for analysis use more easy.)
 
 With ODESCA, dynamical systems of the form 
-
+```
 xdot 	= f(x,u)
 
 y    	= g(x,u)
-
+```
 can be set up by using and configuring custom components. The differential equations of these components can be connected to each other in a system which provides methods for the analysis of the dynamical behavior. This can be done by linearization at steady states and the implemented MATLAB features for linear systems. Moreover, some features for nonlinear analysis and synthesis approaches are implemented for systems.
