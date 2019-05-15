@@ -1,3 +1,5 @@
+image::https://avatars1.githubusercontent.com/u/31541584?s=200&v=4[ODESCA]
+
 # What is ODESCCA?
 
 ODESCA is a MATLAB tool for the creation an analysis of dynamic systems described by ordinary differential equations. The name ODESCA is an acronym for “Ordinary Differential Equation Systems: Creation and Analysis”.
