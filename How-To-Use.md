@@ -249,8 +249,5 @@ Another example is the analysis of the stability which can be done easily for al
 lin.isAsymptoticStable()
 ```
 The method returns an array where each entry corresponds to the linearization in the array lin. 1 means asymptotic stable.
-```Matlab
-lin.isAsymptoticStable()
-```
 
 For a detailed example on how a system analyze may look like, see the example “PipeSystem” in the folder “Examples/Systems”.
