@@ -6,9 +6,9 @@ The workflow in a new project typically follows these steps:
 *	[Creating the components](#Creation-of-a-custom-component) (if not already created in other projects or as standard components)
 *	[Creating instances of the components and parameterize them](#Creating-instances-of-the-components-and-parameterize-them)
 *	[Creating system and connecting all components](#Create-a-system-and-connect-all-components)
-*	Analyzing the system mathematically (and creating a model of it)
+*	[Analyzing the system mathematically](#Analyzing-the-system) (and creating a model of it)
 
-In the following sections the three steps are described in more detail with examples.
+In the following sections the four steps are described in more detail with examples.
 
 
 # Creation of a custom component
@@ -189,3 +189,68 @@ E.g.: if you want to connect the input of the second RC element called “RC2_Vo
 ```Matlab
 sys.connectInput('RC2_Voltage_in', 'RC1_Voltage_out')
 ``` 
+If there are outputs you don’t want to appear in the system or the model, you can use the 
+```Matlab
+removeOutput(toRemove)
+``` 
+where the argument “toRemove” is the name of the output which should be removed or its position in the list of outputs.
+```Matlab
+sys.removeOutput('RC1_Voltage_out')
+```
+Now that the system is created, it can be analyzed. Furthermore, a nonlinear Simulink model can be created from it. To create a nonlinear Simulink model, use the function  
+```Matlab
+createNonlinearSimulinkModel(system, options)
+```
+of the systen class:
+```Matlab
+sys.createNonlinearSimulinkModel()
+```
+For more clarification, scripts with detailed comments that create systems can be found in the folder
+“Library/Systems/Example”.
+
+
+# Analyzing the system
+
+After a system with all components is created, system can be analyzed mathematically. One way to do this is to create steady states. In a steady state the system is in an equilibrium which means the inputs and states are constant: f(x0, u0) = 0
+
+To create a steady state the constant inputs u0 and the constant states x0 of the steady state have to be used in the method 
+```Matlab
+createSteadyState(x0, u0, name)
+```
+The method creates a new steady state and adds it to the system. The argument is name optional but helpful to give the steady state a meaningful identifier.
+```Matlab
+SteadyState = sys.createSteadyState([5, 5], 5, 'SteadyState')
+```
+After a steady state was created a linear approximation can be created. To create a linear approximation, use the method 
+```Matlab
+linearize()
+```
+The method creates a linear approximation and adds it to the steady state.
+
+Note: To create a linear approximation, the control system toolbox has to be available. If it is not, the method will throw an error. 
+
+To get all linearization of the steady states, use the method linear() which returns the linearizations in an array.
+```Matlab
+lin = linear(SteadyState)
+```
+Now that one or multiple linearization where obtained, a number of linear analysis method can be used. E.g.: if lin is an array of multiple linearization, the call 
+```Matlab
+lin.bodeplot('from', 1, 'to', n) 
+```
+plots the bode plot for all linearization. The options ‘from’ and ‘to’ specify that only the plot from input 1 to output number n should be displayed.
+In this example there is only one bode plot to be created, so the following command can be used.
+```Matlab
+lin.bodeplot()
+```
+A diologe with the bode plot should open.
+
+Another example is the analysis of the stability which can be done easily for all linearization with the command 
+```Matlab
+lin.isAsymptoticStable()
+```
+The method returns an array where each entry corresponds to the linearization in the array lin. 1 means asymptotic stable.
+```Matlab
+lin.isAsymptoticStable()
+```
+
+For a detailed example on how a system analyze may look like, see the example “PipeSystem” in the folder “Examples/Systems”.
