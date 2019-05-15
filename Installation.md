@@ -13,6 +13,6 @@ Version of ODESCA: v1.1
 ``` 
 When this is written in your Command Window you successfully installed ODESCA.
 
-A more detail installation can be found in ODESCA\Documentation.
+A more detailed installation can be found in ODESCA\Documentation.
 
 Examples and more information how to use ODESCA can be found in the [Getting Started](https://github.com/odesca/ODESCA/wiki/Getting-Started) section.
