@@ -18,7 +18,7 @@ ODESCA_Util.createNewComponentFile()
 ```
 This method will open a dialog for the creation of a new component file. In this guide we are going to build a system out of two RC elements. Therefor we need to create a new compoment. 
 
-![DiolageMatlab](https://github.com/odesca/Documentation/blob/master/Pictures-UserGuide/ODESCA_Util-createNewComponentFile.PNG)
+![DiolageMatlab](https://github.com/odesca/Documentation/blob/master/Pictures-UserGuide/ODESCA_Util-createNewComponentFile(RC-element).PNG)
 
 In the open dialog we type the name in the section Name, for example 'RCelement'. After selecting a folder for the save location, click the 'Create Component' button. 
 The file should open automatically.
@@ -207,6 +207,9 @@ of the systen class:
 ```Matlab
 sys.createNonlinearSimulinkModel()
 ```
+
+![Simulink model](https://github.com/odesca/Documentation/blob/master/Pictures-UserGuide/RCsystem-slx.PNG)
+
 For more clarification, scripts with detailed comments that create systems can be found in the folder
 “Library/Systems/Example”.
 
@@ -244,7 +247,8 @@ In this example there is only one bode plot to be created, so the following comm
 ```Matlab
 lin.bodeplot()
 ```
-A diologe with the bode plot should open.
+
+![Bodeplot](https://github.com/odesca/Documentation/blob/master/Pictures-UserGuide/lin-bodeplot(RCsystem).PNG)
 
 Another example is the analysis of the stability which can be done easily for all linearization with the command 
 ```Matlab
