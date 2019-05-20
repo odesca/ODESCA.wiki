@@ -48,3 +48,39 @@ Note that all class names of the tool ODESCA start with the name ``ODESCA_``. E.
 ## BaseClass
 
 The BaseClass, who could guess, is the base of all classes in ODESCA. It is abstract so it cannot be instantiated. Every other class in ODESCA is derived from this class. The main reason for the base class to exist is to keep track of the version number of ODESCA an instance of a class was create under. For this reason the class provides two hidden properties.
+
+### Properties
+
+| Name          | Description   | 
+| ------------- |:-------------:| 
+| version       | Version of ODESCA the instance of the class was first created in | 
+| classDefinitionVersion | Current version of ODESCA (version of the class definition) |   
+ 
+The two properties are hidden which means they do NOT appear in the list of properties, but trust me, they are there! The properties have a public get access. 
+
+Note, that the listed properties of the BaseClass have no own help site.
+
+## Object   
+
+The class ODESCA_Object is the absolute base for all other classes in the tool. It provides the possibility to store everything needed to describe nonlinear differential equations, like the states, inputs, outputs, parameters and the equations themselves.  It provides methods to modify the parameters and equations of the object (e.g. switch the order of inputs) and methods to get information about the object. 
+
+This class is abstract so no instance can be created. It is meant to be the super class for the classes ODESCA_Component and ODESCA_System.
+
+### Properties
+
+| Name          | Description                                                                         | 
+| ------------- | ----------------------------------------------------------------------------------- | 
+| name          | Stores the name of the instance of this class                                       | 
+| param         | Structure that stores the parameters used in the equations with their current value |
+| p             | Array that stores the symbolic counterparts for the parameters                      | 
+| paramUnits    | Cell array that stores the units of the parameters                                  |
+| f             | Array with the symbolic equations for the state changes                             |
+| g             | Array with the symbolic equations for the outputs                                   |
+| x             | Array with the symbolic states of the system                                        |
+| u             | Array with the symbolic inputs of the system                                        |
+| stateNames    | Cell array that stores the names of the states                                      |
+| inputNames    | Cell array that stores the names of the inputs                                      |
+| outputNames   | Cell array that stores the names of the outputs                                     | 
+| stateUnits    | Cell array that stores the units of the states                                      |
+| inputUnits    | Cell array that stores the units of the inputs                                      |
+| outputUnits   | Cell array that stores the units of the outputs                                     |
