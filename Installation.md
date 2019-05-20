@@ -1,5 +1,3 @@
-# Quick Starte Guide
-
 To use ODESCA, simply copy of the  folders and the files of the GitHub Master Branch to a local folder on your computer. By starting MATLAB and opening the unpacked ODESCA-master folder, you should find the file "addODESCAPaths.m". Open and run the file, all necessary paths for the tool are added to your Matlab search path.
 
 
