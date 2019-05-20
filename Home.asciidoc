@@ -15,3 +15,19 @@ xdot 	= f(x,u)
 y    	= g(x,u)
 ```
 can be set up by using and configuring custom components. The differential equations of these components can be connected to each other in a system which provides methods for the analysis of the dynamical behavior. This can be done by linearization at steady states and the implemented MATLAB features for linear systems. Moreover, some features for nonlinear analysis and synthesis approaches are implemented for systems.
+
+# License
+
+ODESCA is free software: you can redistribute it and/or modify
+it under the terms of the GNU Lesser General Public License as published  by the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version. 
+
+ODESCA is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public License
+along with ODESCA.  If not, see <http://www.gnu.org/licenses/>.
+
+Copyright 2017 Tim Grunert, Christian Schade, Lars Brandes, Sven Fielsch, Claudia Michalik, Matthias Stursberg
