@@ -1,6 +1,8 @@
-To use ODESCA, it’s important to understand that object-oriented base. Because everything is made out of classes, you can use them in the console after creation. The data can be manipulated with the methods and the instances can be passed to functions. You find a detail information about the classes in the [Class Documentation](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods) section 
+ODESCA is based on object-oriented programming, therefore it is relevant to understand the basic concept of the classes. After creating the classes, the data inside can be manipulated with the methods and the instances. These can be passed to functions. 
 
-The workflow in a new project typically follows these steps:
+For detail information about the classes move to the [Class Documentation](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods) section 
+
+The workflow in a new project typically follows these few steps:
 *	[Creating the components](#Creation-of-a-custom-component) (if not already created in other projects or as standard components)
 *	[Creating instances of the components and parameterize them](#Creating-instances-of-the-components-and-parameterize-them)
 *	[Creating system and connecting all components](#Create-a-system-and-connect-all-components)
