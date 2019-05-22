@@ -8,28 +8,27 @@ The workflow in a new project typically follows these few steps:
 *	[Creating system and connecting all components](#Create-a-system-and-connect-all-components)
 *	[Analyzing the system mathematically](#Analyzing-the-system) (and creating a model of it)
 
-In the following sections the four steps are described in more detail with examples.
+In the following sections the four steps are described in more detail with examples. For a better understanding a system with two components will be created. Resistor and capacitor combined together in series form, create one component.
 
 
 # Creation of a custom component
 
-For the creation and parameterization of the differential equations, components are needed. These components (E.g.: Pipes, Sensors, etc.) all have unique equations which have to be modeled.  For this purpose a sub class of ODESCA_Component has to be created. A blueprint for these custom components can be found in the folder Library/Components in the file ODESCA_Component_Template. To generate a custom component, use the utility funtion
+For the creation and parameterization of the differential equations, components are needed. These components (E.g.: Pipes, Sensors, etc.) all have unique equations which have to be modeled.  For this purpose a sub class of ODESCA_Component has to be created. To generate a custom component, use the utility funtion
 
 ```Matlab
 ODESCA_Util.createNewComponentFile()
 ```
-This method will open a dialog for the creation of a new component file. In this guide we are going to build a system out of two RC elements. Therefor a new compoment needs to be created. 
+This method will open a dialog for the creation of a new component file. 
 
 ![DiolageMatlab](https://github.com/odesca/Documentation/blob/master/Pictures-UserGuide/ODESCA_Util-createNewComponentFile(RC-element).PNG)
 
-In the open dialog we type the name in the section Name, for example 'RCelement'. After selecting a folder for the save location, click the 'Create Component' button. 
-The file should open automatically.
+After setting a name in the section Name, for example "RCelement", a loaction for the save location need to specified. By default the location of example components is shown. The file should open automatically by clicking on the "Create Component" button.
 
 Inside the file there are three sections which are marked as “User editable” where the differential equations system has to be described. Note that every change outside these sections (aside of the renaming of the file described above) may lead to an invalid component.
 
 ## Definition of construction parameters
 
-The first section is the “Definition of construction parameters”. In this section every numeric variable necessary to create the equations can be defined in the array constructionParamNames. The names of the construction parameters have to be in this array as strings (E.g.: for the RC-element no construction parameters are needed. So the array and the parameter area would look like below.).
+In this section every numeric variable necessary to create the equations can be defined in the array constructionParamNames. The names of the construction parameters have to be in this array as strings. For the example system the RC-element needs no construction parameters. Array and parameter area would looks like below.
 
 ```Matlab
 %==============================================================
@@ -41,9 +40,9 @@ constructionParamNames = {};
 %==============================================================
 
 ```
-If no construction parameters are needed, the array have to be empty.
+In general if no construction parameters are needed, the array have to be empty.
 
-The construction parameters can be accessed in the two sections below. They are stored in a structure which is part of the super class ODESCA_Component. To access these parameters use the command 
+The construction parameters can be accessed in the two sections below. They are stored in a structure which is part of the superior class ODESCA_Component. To access these parameters use the command 
 ```Matlab
 obj.constructionParam.PARAMNAME
 ```
@@ -53,9 +52,9 @@ where PARAMNAME is the name given to the construction parameters in the first se
 
 In the second section called “Definition of equations components” the states, inputs, outputs and parameters of the system have to be defined in the arrays stateNames, stateUnits, inputNames, inputUnits, outputNames, outputUnits, paramNames and paramUnits.
 For each of these groups the names and the units have to be written to the arrays as strings. The number of units has to match the number of names. 
-Each component MUST have at least one output! The other arrays can be empty if no states, no inputs or no parameters are required. 
+Each component need to have at least one output. Arrays can be empty if no states, no inputs or no parameters are required. 
 
-For the example of a RC-element, it could look like this:
+In the case of a RC-element, it could look like this:
 
 ```Matlab
 %==============================================================
@@ -79,8 +78,9 @@ paramUnits  = {'Ohm', 'Farad'};
 
 ## Definition of equations
 
-The third section which is called “Definition of equations” is the part where the equations for the state changes (f) and the equations for the outputs (g) of the component are created. 
-To define these equations, the arrays f and g of the super class ODESCA_Component have to be accessed. 
+In section three equations for state changes (f) and equations for outputs (g) of the component are created. 
+To define these equations, the arrays f and g of the superior class ODESCA_Component have to be accessed. 
+
 For the state equations use the command 
 ```Matlab
 obj.f(NUM) = 
@@ -89,9 +89,11 @@ and for the output equations use the command
 ```Matlab
 obj.g(NUM) =  
 ```
-where NUM is the number of the input in the arrays stateNames and inputNames. 
-Make sure that the number of equations matches the number of states and the number of outputs defined in the second section.
-The equations are defined symbolically using the symbolic variables [x1, x2 , …] for the states, the symbolic variables [u1, u2, …] for the inputs and symbolic variables with the names of the parameters for the parameters.  The equations must not contain other symbolic variables which are not states, inputs or parameters! There are two ways to access these symbolic variables:
+NUM is the number of the input in the arrays stateNames and inputNames. 
+Avoiding an error the number of equations should match the number of states and the number of outputs defined in the second section.
+Equations are defined symbolically using the symbolic variables [x1, x2 , …] for the states, the symbolic variables [u1, u2, …] for the inputs and symbolic variables with the names of the parameters for the parameters. Symbolic variables that are not states, inputs or parameters, should not be part of the equations.  
+
+There are two ways to access these symbolic variables:
 First is to access them on the component itself by calling the arrays
 ```Matlab
 obj.x(NUM) 
