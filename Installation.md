@@ -23,7 +23,7 @@ What follows are more detailed install instructions.
 ``` Matlab
 addODESCAPaths.m
 ```
-5. Run the file and add ``addODESCAPaths.m`` to the path. 
+5. Run the file and add ``addODESCAPaths.m`` to the current search path. 
 
 6. On a clean run the command window should look like this:
 
