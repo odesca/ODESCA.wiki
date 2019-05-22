@@ -18,7 +18,7 @@ For the creation and parameterization of the differential equations, components 
 ```Matlab
 ODESCA_Util.createNewComponentFile()
 ```
-This method will open a dialog for the creation of a new component file. In this guide we are going to build a system out of two RC elements. Therefor we need to create a new compoment. 
+This method will open a dialog for the creation of a new component file. In this guide we are going to build a system out of two RC elements. Therefor a new compoment need to be created. 
 
 ![DiolageMatlab](https://github.com/odesca/Documentation/blob/master/Pictures-UserGuide/ODESCA_Util-createNewComponentFile(RC-element).PNG)
 
