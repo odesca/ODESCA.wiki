@@ -40,17 +40,17 @@ constructionParamNames = {};
 %==============================================================
 
 ```
-In general if no construction parameters are needed, the array have to be empty.
+In general if no construction parameters are needed, the array has to be empty.
 
 The construction parameters can be accessed in the two sections below. They are stored in a structure which is part of the superior class ODESCA_Component. To access these parameters use the command 
 ```Matlab
 obj.constructionParam.PARAMNAME
 ```
-where PARAMNAME is the name given to the construction parameters in the first section.
+PARAMNAME is the name given to the construction parameters in the first section.
 
 ## Definition of equations components
 
-In the second section called “Definition of equations components” the states, inputs, outputs and parameters of the system have to be defined in the arrays stateNames, stateUnits, inputNames, inputUnits, outputNames, outputUnits, paramNames and paramUnits.
+In the second section the states, inputs, outputs and parameters of the system have to be defined in the arrays stateNames, stateUnits, inputNames, inputUnits, outputNames, outputUnits, paramNames and paramUnits.
 For each of these groups the names and the units have to be written to the arrays as strings. The number of units has to match the number of names. 
 Each component need to have at least one output. Arrays can be empty if no states, no inputs or no parameters are required. 
 
@@ -136,7 +136,7 @@ RC = RCelement('RC1')
 If the custom component has construction parameters (like the nodes of a pipe) these construction parameters have to be set to numeric values before any other action can be made to the instance of the component. To set the construction parameters use the method 
 
 ```Matlab
-setConstructionParam(paramName, value
+setConstructionParam(paramName, value)
 ```
 After all construction parameters have been set, component will be filled with the states, inputs, outputs, parameters and equations. For this purpose, a method called 
 ```Matlab
@@ -162,7 +162,7 @@ To connect components, create models and analyze the equations, a system is need
 ```Matlab
 ODESCA_System(name, comp)
 ``` 
- You can now use the arguments “name” and “comp” to specify the name of the system and the first component added to it or you can just create an empty system.
+The arguments “name” and “comp” specify the name of the system and the first component can be added.
 ```Matlab
 sys = ODESCA_System(RCsystem, RC)
 ``` 
@@ -170,7 +170,7 @@ After creating a new system, components can be added by using the
 ```Matlab
 addComponent(comp) 
 ``` 
-method. You have to pass the component which should be added to the system as an argument of this method. It is not possible to add a component with the same name as a component already added to the system. Note that all construction parameters the component might have must be set before adding the component. Otherwise the component cannot be added to the system because of the equations cannot be created.
+method. The component which should be added to the system has to be the argument of this method. It is not possible to add a component with the same name as a component already added to the system. Note that all construction parameters the component might have must be set before adding the component. Otherwise the component cannot be added to the system because of the equations cannot be created.
 ```Matlab
 RC.setName('RC2')
  
@@ -190,16 +190,17 @@ Now that the system is filled with components, it is time to connect them by rep
 ```Matlab
 connectInput(input, connection)
 ``` 
-The argument “input” determines which input should be replaced. The argument “connection” is the thing the input is replaced with. It can either be the name of an output as a string or a symbolic expression containing numeric values and states, inputs and parameters used in the system. NOTE that it must not contain the input which should be replaced, obviously.
-E.g.: if you want to connect the input of the second RC element called “RC2_Voltage_in” with the output of the first RC element called “RC1_Voltage_out” you can use the following command:
+The argument “input” determines the input that should be replaced. The argument “connection” determines the variable that replaces the input. It can either be the name of an output as a string or a symbolic expression containing numeric values and states, inputs and parameters used in the system. NOTE that it must not contain the input which should be replaced, obviously.
+E.g.: To connect the input of the second RC element (“RC2_Voltage_in”) to the output of the first RC element (“RC1_Voltage_out”) use the following command:
+
 ```Matlab
 sys.connectInput('RC2_Voltage_in', 'RC1_Voltage_out')
 ``` 
-If there are outputs you don’t want to appear in the system or the model, you can use the 
+If there are outputs that should not appear in the system or the model, use the command
 ```Matlab
 removeOutput(toRemove)
 ``` 
-where the argument “toRemove” is the name of the output which should be removed or its position in the list of outputs.
+The argument “toRemove” is the name of the output which should be removed or its position in the list of outputs.
 ```Matlab
 sys.removeOutput('RC1_Voltage_out')
 ```
@@ -230,7 +231,7 @@ The method creates a new steady state and adds it to the system. The argument is
 ```Matlab
 SteadyState = sys.createSteadyState([5, 5], 5, 'SteadyState')
 ```
-After a steady state was created a linear approximation can be created. To create a linear approximation, use the method 
+After a steady state is created a linear approximation can be created. To create a linear approximation, use the method 
 ```Matlab
 linearize()
 ```
@@ -258,6 +259,12 @@ Another example is the analysis of the stability which can be done easily for al
 ```Matlab
 lin.isAsymptoticStable()
 ```
-The method returns an array where each entry corresponds to the linearization in the array lin. 1 means asymptotic stable.
+The method returns an array where each entry corresponds to the linearization in the array lin. 1 means asymptotic stable. In the same way the abbility to control and to observe can be checked with the following command:
+
+```Matlab
+stable = lin.isAsymptoticStable()
+ctrl = lin.isControllable('hautus')
+obsv = lin.isObservable('hautus')
+```
 
 For a detailed example on how a system analyze may look like, see the example “PipeSystem” in the folder “Examples/Systems”.
