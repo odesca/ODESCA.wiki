@@ -1,4 +1,4 @@
-image::https://avatars1.githubusercontent.com/u/31541584?s=200&v=4[ODESCA]
+![ODESCA](https://avatars1.githubusercontent.com/u/31541584?s=200&v=4)
 
 # What is ODESCA?
 
