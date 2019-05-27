@@ -1,5 +1,5 @@
 ## Requirements
-The tool ODESCA was developed under MATLAB version R2016a. Therefore the correct functionality of the tool is not guaranteed for older MATLAB releases
+The tool ODESCA was developed under MATLAB version R2016a. Therefore the correct functionality of the tool is not guaranteed for older MATLAB releases.
 
 ### Required licenses
 
