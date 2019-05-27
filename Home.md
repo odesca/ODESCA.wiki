@@ -16,6 +16,8 @@ y    	= g(x,u)
 ```
 can be set up by using and configuring custom components. The differential equations of these components can be connected to each other in a system which provides methods for the analysis of the dynamical behavior. This can be done by linearization at steady states and the implemented MATLAB features for linear systems. Moreover, some features for nonlinear analysis and synthesis approaches are implemented for systems.
 
+Learn more about [Installation](https://github.com/odesca/ODESCA/wiki/Installation) and [Getting Started](https://github.com/odesca/ODESCA/wiki/Getting-Started).
+
 # License
 
 ODESCA is free software: you can redistribute it and/or modify
