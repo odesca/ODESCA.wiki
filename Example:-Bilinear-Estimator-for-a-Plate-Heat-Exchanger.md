@@ -111,3 +111,11 @@ PHEX_sys_bilin = ss.bilinearize();
 ```
 
 ## Creation of the Estimator
+Only the linear parts of the system are considered to calculate the feedback matrix L.
+```Matlab
+Q = eye(9,9);
+R = eye(2,2)*0.01;
+L = (lqr(PHEX_sys_bilin.A',PHEX_sys_bilin.C',Q,R))';
+```
+
+TODO: Simulink (create nonlinear simulink model and bilinear observer)
