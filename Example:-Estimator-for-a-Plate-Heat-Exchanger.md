@@ -50,7 +50,7 @@ PHEXtoRTSensor_Pipe.setParam('VPipe',0.55*1e-3);
 PHEXtoRTSensor_Pipe.setParam('cPipe',1);
 PHEXtoRTSensor_Pipe.setParam('mPipe',150);
 ```
-As you might have noticed, we didn't set all the parameters of the new components yet. The reason is that those parameters already appeared in the some of the other components. We will use an ODESCA function to equalize those parameters later to avoid mistakes.
+As you might have noticed, we didn't set all the parameters of the new components yet. The reason is that those parameters already appeared in the some of the other components. We will use an ODESCA function to equalize those parameters later to avoid mistakes and reduce computation time.
 
 ## Creation of the System
 
@@ -63,9 +63,21 @@ PHEX_sys.addComponent(OTSensor);
 PHEX_sys.addComponent(RTSensor);
 PHEX_sys.addComponent(PHEXtoRTSensor_Pipe);
 ```
-TODO: equalize parameters for TSens
+As already mentioned, we will equalize the parameters now.
+```Matlab
+PHEX_sys.param % take a look at the parameter list before equalizing
+PHEX_sys.equalizeParam('myPHEX_cFluid',{'myPipe_cFluid'})
+PHEX_sys.equalizeParam('myPHEX_RhoFluid',{'myPipe_RhoFluid'})
+PHEX_sys.equalizeParam('myOTSensor_Gain',{'myRTSensor_Gain'})
+PHEX_sys.equalizeParam('myOTSensor_TimeConst',{'myRTSensor_TimeConst'})
+PHEX_sys.param % take a look at the parameter list after equalizing
+```
+If you take a look at the parameter list in the PHEX system, you should see that the parameters in the second arguments of the equalizing function have vanished. Those parameters have been replaced inside of the equations with the parameters in the first arguments of the equalizing function, respectively.
 
-TODO: connect inputs
+At this point, the system is completely parameterized, however, the components are not connected in any way but exist parallel and independently of one another inside the system. We will connect them by substituting in- and outputs of the respective components.
+```Matlab
+
+```
 
 TODO: remove outputs
 
