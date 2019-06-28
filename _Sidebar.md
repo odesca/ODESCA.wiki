@@ -2,5 +2,5 @@
 *  [Installation](https://github.com/odesca/ODESCA/wiki/Installation)
 *  [Getting Started](https://github.com/odesca/ODESCA/wiki/Getting-Started)
 *  [Class Documentation](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods)
-*  [Example: Estimator for a Plate Heat Exchanger](https://github.com/odesca/ODESCA/wiki/Example:-Estimator-for-a-Plate-Heat-Exchanger)
+*  [Example: Bilinear Estimator for a Plate Heat Exchanger](https://github.com/odesca/ODESCA/wiki/Example:-Bilinear-Estimator-for-a-Plate-Heat-Exchanger)
 *  [Example: State Controller for an Inverted Pendulum](https://github.com/odesca/ODESCA/wiki/Example:-State-Controller-for-an-Inverted-Pendulum)
