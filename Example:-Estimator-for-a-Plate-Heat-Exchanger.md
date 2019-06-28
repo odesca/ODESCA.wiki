@@ -1,8 +1,10 @@
 In this example we will develop an estimator for a plate heat exchanger (PHEX) which is inspired by the work of Grunert et al. from 2015 ([DOI](https://doi.org/10.1109/CCA.2015.7320673)).
 
-## Creation of the System
+TODO: picture and further explanation of the system
 
-The PHEX is already modeled as an ODESCA_Component. You can find it in the folder Examples->Components under the name OCLib_PlateHex. If you need help creating a custom component, please refer to our [Getting Started Section](https://github.com/odesca/ODESCA/wiki/Getting-Started).
+## Creation of the Components
+
+The PHEX is already modeled as an ODESCA_Component. You can find it in the folder Examples->Components with the name OCLib_PlateHex. If you need help creating a custom component, please refer to our [Getting Started Section](https://github.com/odesca/ODESCA/wiki/Getting-Started).
 
 Having modeled the PHEX, we are able to create an instance of it.
 ```Matlab
@@ -17,23 +19,55 @@ Now, looking at the properties again, you should see that the equations have bee
 
 Take a look at all the properties of the component. The only missing fields are inside the property 'param'. In the next step we will complete the component by setting all the parameters. 
 ```Matlab
-PHEX_comp.setParam('cHex', 500);             
-PHEX_comp.setParam('mHex', 1.154);       
+PHEX_comp.setParam('cHex', 500);
+PHEX_comp.setParam('mHex', 1.154);
 PHEX_comp.setParam('Volume1', 0.216*10^(-3));
 PHEX_comp.setParam('Volume2', 0.24*10^(-3));
 PHEX_comp.setParam('HexArea', 0.216);
 PHEX_comp.setParam('RhoFluid', 998);
-PHEX_comp.setParam('cFluid', 4182); 
+PHEX_comp.setParam('cFluid', 4182);
 ```
-As you can read in the original paper, the thermal transmittance between primary and secondary side is given by a characteristic curve with three optimized parameters. 
-TODO: OCLib_HeatTransferFit
-
-TODO: sensor outlet temperature and return temperature + tube
-
-To work with the model, we need to create an ODESCA_System out of the components.
+As you can read in the original paper, the thermal transmittance between primary and secondary side is given by a characteristic curve with three optimized parameters. This behaviour is also already modeled as an ODESCA_Component in the Examples folder with the name OCLib_HeatTransferFit. We will create this component now and set the parameters. Later, we will take care of the connection between the components.
 ```Matlab
-PHEX_sys = ODESCA_System('myPHEXSystem',PHEX_comp)
+HTF_phex = OCLib_HeatTransferFit('myHeatTransferFit');
+HTF_phex.setParam('c1', 6529);
+HTF_phex.setParam('c2', 4029);
+HTF_phex.setParam('c3', 3.29);
 ```
+The model of the system in the mentioned paper also includes two temperature sensors (for outlet and return temperature) and a pipe between the PHEX and the return temperature sensor. You can find those components in the Examples folder, as well: OCLib_TSensor and OCLib_Pipe. The creation as well as the parameterization is done in the following.
+```Matlab
+OTSensor = OCLib_TSensor('myOTSensor');
+OTSensor.setParam('TimeConst',1.8);
+OTSensor.setParam('Gain',1);
+
+RTSensor = OCLib_TSensor('myRTSensor');
+
+PHEXtoRTSensor_Pipe = OCLib_Pipe('myPipe');
+PHEXtoRTSensor_Pipe.setConstructionParam('Nodes',1);
+PHEXtoRTSensor_Pipe.setParam('VPipe',0.55*1e-3);
+% Note: There is no information given about the parameters cPipe and mPipe but only about their product C_t. 
+%       Since these two parameters only appear as C_t in the equations, we can simply set one of these parameters to 1 and the other to the value of C_t.
+PHEXtoRTSensor_Pipe.setParam('cPipe',1);
+PHEXtoRTSensor_Pipe.setParam('mPipe',150);
+```
+As you might have noticed, we didn't set all the parameters of the new components yet. The reason is that those parameters already appeared in the some of the other components. We will use an ODESCA function to equalize those parameters later to avoid mistakes.
+
+## Creation of the System
+
+After we created and parameterized all the components, we can now create an ODESCA_System for our further work.
+At first, we initialize the system with the PHEX and add all the components to it.
+```Matlab
+PHEX_sys = ODESCA_System('myPHEXSystem',PHEX_comp);
+PHEX_sys.addComponent(HTF_phex);
+PHEX_sys.addComponent(OTSensor);
+PHEX_sys.addComponent(RTSensor);
+PHEX_sys.addComponent(PHEXtoRTSensor_Pipe);
+```
+TODO: equalize parameters for TSens
+
+TODO: connect inputs
+
+TODO: remove outputs
 
 ## Creation of the Estimator
 
