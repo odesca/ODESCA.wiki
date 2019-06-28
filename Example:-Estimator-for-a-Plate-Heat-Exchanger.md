@@ -76,10 +76,28 @@ If you take a look at the parameter list in the PHEX system, you should see that
 
 At this point, the system is completely parameterized, however, the components are not connected in any way but exist parallel and independently of one another inside the system. We will connect them by substituting in- and outputs of the respective components.
 ```Matlab
-
+PHEX_sys.connectInput('myPipe_TempIn','myPHEX_Temperature1Out')
+PHEX_sys.connectInput('myPipe_mDotIn','myPHEX_Massflow1Out')
+PHEX_sys.connectInput('myOTSensor_TempIn','myPHEX_Temperature2Out')
+PHEX_sys.connectInput('myRTSensor_TempIn','myPipe_TempOut')
+PHEX_sys.connectInput('myPHEX_Massflow1In','myHeatTransferFit_Massflow1Out')
+PHEX_sys.connectInput('myPHEX_Massflow2In','myHeatTransferFit_Massflow2Out')
+PHEX_sys.connectInput('myPHEX_kHex','myHeatTransferFit_k_Hex')
 ```
-
-TODO: remove outputs
+The four remaining inputs of the system are the two massflows and the two temperatures of the primary and secondary side of the PHEX. However, we can still see all of the outputs of the components, though, in the real system, we are only able to measure the return and the outlet temperature using the two sensors. To get a model of the real system, we can remove all unwanted outputs as follows.
+```Matlab
+PHEX_sys.removeOutput('myPHEX_Temperature1Out')
+PHEX_sys.removeOutput('myPHEX_Temperature2Out')
+PHEX_sys.removeOutput('myPHEX_Massflow1Out')
+PHEX_sys.removeOutput('myPHEX_Massflow2Out')
+PHEX_sys.removeOutput('myHeatTransferFit_k_Hex')
+PHEX_sys.removeOutput('myHeatTransferFit_Massflow1Out')
+PHEX_sys.removeOutput('myHeatTransferFit_Massflow2Out')
+PHEX_sys.removeOutput('myPipe_TempOut')
+PHEX_sys.removeOutput('myPipe_mDotOut')
+PHEX_sys % take a look at the system now
+```
+If you take a look at the system now, you should see 9 states, 4 inputs, 2 outputs and 15 parameters.
 
 ## Creation of the Estimator
 
