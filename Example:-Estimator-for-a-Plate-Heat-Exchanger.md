@@ -101,5 +101,12 @@ If you take a look at the system now, you should see 9 states, 4 inputs, 2 outpu
 
 ## Creation of the Estimator
 
-
+```Matlab
+u0 = [60; 0.25; 10; 0.15];
+[PHEX_sys_f,~] = PHEX_sys.calculateNumericEquations();
+steadystate = vpasolve(subs(PHEX_sys_f,PHEX_sys.u,u0),PHEX_sys.x);
+x0 = double([steadystate.x1; steadystate.x2; steadystate.x3; steadystate.x4; steadystate.x5; steadystate.x6; steadystate.x7; steadystate.x8; steadystate.x9]);
+ss = PHEX_sys.createSteadyState(x0,u0,'mySteadyState');
+PHEX_sys_bilin = ss.bilinearize();
+```
 
