@@ -99,7 +99,7 @@ PHEX_sys % take a look at the system now
 ```
 If you take a look at the system now, you should see 9 states, 4 inputs, 2 outputs and 15 parameters.
 
-## Creation of the Estimator
+## Bilinearization of the System
 
 ```Matlab
 u0 = [60; 0.25; 10; 0.15];
@@ -110,3 +110,4 @@ ss = PHEX_sys.createSteadyState(x0,u0,'mySteadyState');
 PHEX_sys_bilin = ss.bilinearize();
 ```
 
+## Creation of the Estimator
