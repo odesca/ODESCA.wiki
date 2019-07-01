@@ -100,18 +100,29 @@ PHEX_sys % take a look at the system now
 If you take a look at the system now, you should see 9 states, 4 inputs, 2 outputs and 15 parameters.
 
 ## Bilinearization of the System
-
+For the creation of a bilinear observer, we need a bilinear approximation of the nonlinear system. The approximation is only accurate close to the center of the series. We want to bilinearize the system at the most common steady state of the system, which we assume as the following input u0 along with the resulting state x0.
 ```Matlab
 u0 = [60; 0.25; 10; 0.15];
+```
+The resulting state x0 will be calculated in the following using the system equations. 
+```Matlab
 [PHEX_sys_f,~] = PHEX_sys.calculateNumericEquations();
 steadystate = vpasolve(subs(PHEX_sys_f,PHEX_sys.u,u0),PHEX_sys.x);
 x0 = double([steadystate.x1; steadystate.x2; steadystate.x3; steadystate.x4; steadystate.x5; steadystate.x6; steadystate.x7; steadystate.x8; steadystate.x9]);
+```
+Now, we can create an ODESCA_SteadyState which is the base for the creation of a system approximation such as the bilinearization. If (x0,u0) is no valid steady state, the creation of an ODESCA_SteadyState will display a warning. The function _bilinearize_ finally creates an instance of the class ODESCA_Bilinear.
+```Matlab
 ss = PHEX_sys.createSteadyState(x0,u0,'mySteadyState');
 PHEX_sys_bilin = ss.bilinearize();
 ```
+All the different classes (ODESCA_Component, ODESCA_System, ODESCA_SteadyState, ODESCA_Bilinear) are still connected to each other so that it is always distinct, which system belongs to which approximation et cetera. For example 
+```Matlab
+PHEX_sys_bilin.steadyState.system.components
+```
+will give you the names of all components linked to the system.
 
 ## Creation of the Estimator
-Only the linear parts of the system are considered to calculate the feedback matrix L.
+For the common LQE (linear quadratic estimation) approach, only the linear parts of the system are considered to calculate the feedback matrix L. The weights Q and R are chosen as unity matrices with decreased values of R to achieve higher observer gains. The lqr function of matlab can be applied to the dual system for calculating the observer gain.
 ```Matlab
 Q = eye(9,9);
 R = eye(2,2)*0.01;
