@@ -135,4 +135,4 @@ PHEX_sys.createNonlinearSimulinkModel
 ```
 However, we already created the whole test system for you in Examples->Systems->Estimation_PHEX. Note, that you need to execute the previous commands in order to run the Simulink model.
 
-As you can see, for different initial states the simple bilinear observer estimates all states accurately when the temperatures perform steps. Even when the sensors signals are disturbed, all temperatures inside the PHEX are nearly stationary accurate. The stationary accuracy of the outputs could be achieved by using a reduced observer. The only problem of this observer can be detected when the massflows perform steps. This issue is eased in the mentioned paper.
+As you can see, for different initial states the simple bilinear observer estimates all states accurately when the temperatures perform steps. Even when the sensors signals are disturbed, all temperatures inside the PHEX are nearly stationary accurate. The stationary accuracy of the outputs could be achieved by using a reduced observer. The only problem of this observer can be detected when the massflows perform steps. This issue is tackled in the mentioned paper.
