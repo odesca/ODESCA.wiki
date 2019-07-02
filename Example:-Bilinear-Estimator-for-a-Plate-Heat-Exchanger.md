@@ -102,13 +102,14 @@ If you take a look at the system now, you should see 9 states, 4 inputs, 2 outpu
 ## Bilinearization of the System
 For the creation of a bilinear observer, we need a bilinear approximation of the nonlinear system. The approximation is only accurate close to the center of the series. We want to bilinearize the system at the most common steady state of the system, which we assume as the following input u0 along with the resulting state x0.
 ```Matlab
-u0 = [60; 0.25; 10; 0.15];
+u0 = [60; 10; 0.25; 0.15];
 ```
-The resulting state x0 will be calculated in the following using the system equations. 
+The resulting state x0 will be calculated in the following using the system equations. We also want to calculate y0 for setting up the bilinear observer later.
 ```Matlab
-[PHEX_sys_f,~] = PHEX_sys.calculateNumericEquations();
+[PHEX_sys_f,PHEX_sys_g] = PHEX_sys.calculateNumericEquations();
 steadystate = vpasolve(subs(PHEX_sys_f,PHEX_sys.u,u0),PHEX_sys.x);
 x0 = double([steadystate.x1; steadystate.x2; steadystate.x3; steadystate.x4; steadystate.x5; steadystate.x6; steadystate.x7; steadystate.x8; steadystate.x9]);
+y0 = double(subs(PHEX_sys_g,PHEX_sys.x,x0));
 ```
 Now, we can create an ODESCA_SteadyState which is the base for the creation of a system approximation such as the bilinearization. If (x0,u0) is no valid steady state, the creation of an ODESCA_SteadyState will display a warning. The function _bilinearize_ finally creates an instance of the class ODESCA_Bilinear.
 ```Matlab
@@ -128,5 +129,10 @@ Q = eye(9,9);
 R = eye(2,2)*0.01;
 L = (lqr(PHEX_sys_bilin.A',PHEX_sys_bilin.C',Q,R))';
 ```
+To finally see the results, you can create a Simulink model with the nonlinear system and the bilinear observer. The creation of the nonlinear system is done by the following command.
+```Matlab
+PHEX_sys.createNonlinearSimulinkModel
+```
+However, we already created the whole test system for you in Examples->Systems->Estimation_PHEX. Note, that you need to execute the previous commands in order to run the Simulink model.
 
-TODO: Simulink (create nonlinear simulink model and bilinear observer)
+As you can see, for different initial states the simple bilinear observer estimates all states accurately when the temperatures perform steps. Even when the sensors signals are disturbed, all temperatures inside the PHEX are nearly stationary accurate. The stationary accuracy of the outputs could be achieved by using a reduced observer. The only problem of this observer can be detected when the massflows perform steps.
