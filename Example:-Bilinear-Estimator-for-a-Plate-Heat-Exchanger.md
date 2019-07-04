@@ -1,6 +1,10 @@
-In this example we will develop a bilinear estimator for a plate heat exchanger (PHEX) which is inspired by the work of Grunert et al. from 2015 ([DOI](https://doi.org/10.1109/CCA.2015.7320673)).
+In this example, we will develop a bilinear estimator for a plate heat exchanger (PHEX) which is inspired by the work of Grunert et al. from 2015 ([DOI](https://doi.org/10.1109/CCA.2015.7320673)). You can see the scheme of the whole heating appliance in the following picture.
 
-TODO: picture and further explanation of the system
+![PHEX](https://github.com/odesca/ODESCA/blob/master/Examples/Systems/Estimation_PHEX/PHEX.PNG)
+
+The state we want to estimate is the outlet temperature of the plate heat exchanger, which is the Secondary Heat Exchanger in the picture. Desining an appropriate estimator would make the omission of the outlet temperature sensor possible. In order to achieve that, it is necessary to design an observer which can estimate all states accurately. 
+
+The estimator is based on a system model, which we need to set up first. In the interests of simplification, we can use a free body model which consists only of the PHEX, the sensors and the tubes which are located between the PHEX and the sensors.
 
 ## Creation of the Components
 
@@ -17,7 +21,7 @@ PHEX_comp % looking at the properties again
 ```
 Now, looking at the properties again, you should see that the equations have been calculated for 6 states (3 temperatures on the primary and 3 on the secondary side). For more information about the properties, please refer to our [Class Documentation Section](https://github.com/odesca/ODESCA/wiki/Getting-Started). 
 
-Take a look at all the properties of the component. The only missing fields are inside the property 'param'. In the next step we will complete the component by setting all the parameters. 
+Take a look at all the properties of the component. The only missing fields are inside the property 'param'. In the next step we will complete the component by setting all the parameters to the values in the mentioned paper. 
 ```Matlab
 PHEX_comp.setParam('cHex', 500);
 PHEX_comp.setParam('mHex', 1.154);
@@ -34,7 +38,7 @@ HTF_phex.setParam('c1', 6529);
 HTF_phex.setParam('c2', 4029);
 HTF_phex.setParam('c3', 3.29);
 ```
-The model of the system in the mentioned paper also includes two temperature sensors (for outlet and return temperature) and a pipe between the PHEX and the return temperature sensor. You can find those components in the Examples folder, as well: OCLib_TSensor and OCLib_Pipe. The creation as well as the parameterization is done in the following.
+The model of the system also includes two temperature sensors (for outlet and return temperature) and a pipe between the PHEX and the return temperature sensor. You can find those components in the Examples folder, as well: OCLib_TSensor and OCLib_Pipe. The creation as well as the parameterization is done in the following.
 ```Matlab
 OTSensor = OCLib_TSensor('myOTSensor');
 OTSensor.setParam('TimeConst',1.8);
