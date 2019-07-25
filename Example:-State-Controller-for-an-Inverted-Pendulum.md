@@ -25,4 +25,8 @@ MyPendulum.setParam('g',9.81);
 
 ## Creation of the System
 
-After we created and paramierzied all the components, we can now create an ODESCA_System. 
+After we created and paramierzied all the components, we can now create an ODESCA_System. To initialze the system with the pendulum use the following expresssion:
+
+```Matlab
+PendulumSys = ODESCA_System('MyPendulumSys',MyPendulum);
+``` 
