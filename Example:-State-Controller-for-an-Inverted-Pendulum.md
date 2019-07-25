@@ -25,4 +25,4 @@ MyPendulum.setParam('g',9.81);
 
 ## Creation of the System
 
-Afte we created and paramierzied all the components, we can now create an ODESCA_System. 
+After we created and paramierzied all the components, we can now create an ODESCA_System. 
