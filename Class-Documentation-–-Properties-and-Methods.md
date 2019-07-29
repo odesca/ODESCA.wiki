@@ -221,7 +221,7 @@ A subpart of the system is the steady state. In this state the system is in an e
 ```
 xdot = f(x_0,u_0 )=0 !
 ```
-The steady states are used for linear analysis of the nonlinear system. Each steady state has a reference to the system it belongs to and a system has a list of all its steady states. The steady states are represented in the class [ODESCA_SteadyState](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#Steady_State) .
+The steady states are used for linear analysis of the nonlinear system. Each steady state has a reference to the system it belongs to and a system has a list of all its steady states. The steady states are represented in the class [ODESCA_SteadyState](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#Steady-State) .
 
 Use the methods createSteadyState() to create a new steady state for a system.  They can be deleted with the method removeSteadyState() or by calling the delete() method on the instance of a steady state.
 
@@ -324,6 +324,7 @@ Note that ALL properties are READ ONLY. So to modify them the methods of the obj
 
 For detailed information on each property use the MATLAB help function in the way “**help ODESCA_SteadyState.PROPERTYNAME**” (E.g.: use “**help ODESCA_SteadyState.H**” to find out more about how the transfer functions are stored.)
 
+### Methods
 
 | Name	         | Description                                                    | 
 | -------------- | -------------------------------------------------------------- | 
@@ -339,3 +340,97 @@ The methods for the approximations are listed below:
 | linear    | Returns the instances of the ODESCA_Linear class                     | 
 
 For detailed information on each method use the MATLAB help function for the class or for the single method. E.g.: “**help ODESCA_SteadyState**” or “**elp ODESCA_SteadyState.METHODNAME**”
+
+## Approximation
+
+The approximation class serves as an interface for all approximations which can be created of a system in a steady state. It specifies the behavior for the deletion and the reference to the steady state it belongs to. 
+An approximation cannot exist without a steady state.
+
+The class is abstract and cannot be instanziated. It is a subclass of matlab.mixin.heterogeneous which means all subclasses which derive from approximation can be stored in the same array even so they may have different properties and methods. 
+
+### Properties
+
+| Name	      | Description                               | 
+| ----------- | ----------------------------------------- | 
+| steadyState | Steady State the approximation belongs to | 
+
+The property **steadyState** is a reference to the steady state the approximation belongs to. Since an approximation cannot exist without a steady state, this property is always filled. If the steady state it refers to is deleted, this approximation is deleted too.
+
+### Methods
+
+| Name	 | Description                                                  | 
+| ------ | ------------------------------------------------------------ | 
+| delete | Custom delete() method which overwrites the default delete() | 
+
+The class approximation overwrites the default delete() behavior to make sure the delete method is called correctly. If the method is called at an approximation, the reference to the approximation is automatically removed from the steady state it belongs to.
+
+## Linear
+
+The class Linear represents the linear approximation of a system in a steady state. It has the form
+
+```
+xdot = (A x x) + (B x u)
+y = (C x x) + (D x u)
+```
+where the Matrices A, B, C and D are numeric.
+
+The class provides a number of method for the linear analysis of the system like the plotting of bode- and nyquist plots or the analysis of stability, controllability and observability.
+
+The linear class contains a state space object (ss) and a transfer function object (tf) of the control system toolbox which represent the same linearization. The methods of the class linear make use of the functionalities of the control system toolbox and extend them. 
+
+The methods of this class are designed to work with arrays of the class to make analysis and comparison as easy as possible.
+
+The instances of the class have to belong to a steady state. If the steady state the instance belongs to is deleted, the instance is deleted too.
+
+### Properties
+
+| Name	            | Description                                                  | 
+| ------------------| ------------------------------------------------------------ |  
+| A	            | Time continuous system matrix                                | 
+| B	            | Time continuous input matrix                                 | 
+| C	            | Output matrix                                                | 
+| D	            | Feedthrough matrix                                           |  
+| Ad	            | Time discrete system matrix                                  | 
+| Bd	            | Time discrete input matrix                                   | 
+| discreteSampleTime| Default sample time of the system the steady state refers to | 
+| ss	            | State space model of the linearization                       | 
+| tf	            | transfer functions of the linearization                      | 
+
+The properties **A**, **B**, **C** and **D** store the system matrices of a LTI system. **Ad** and **Bd** store the time discrete counterparts of the A and B. The property discreteSampleTime stores the sample time with which the discrete matrices Ad and Bd where calculated.
+The property ss stores a state space object (ss) of the control system toolbox. It contains all information available in the system, the linearization’s steady state belongs to and is set up for the time continuous linear system. The property **tf** stores a transfer function object (tf) of the control system toolbox.
+
+### Methods
+
+| Name	            | Description                                            | 
+| ----------------- | ------------------------------------------------------ | 
+| bodeplot	    | Plots the bode diagram for the linearization           | 
+| nyquistplot	    | Plots the nyquist diagram for the linearization        | 
+| stepplot	    | Plots the step response for the linearization          | 
+| sAsymptoticStable | Checks if the linearizations are asymptotically stable | 
+| isObservable	    | Checks if the linearizations are controllable          | 
+| isControllable    | Checks if the linearizations are observable            | 
+| discretize	    | Calculates the discrete linear matrices                | 
+
+NOTE: The methods of the class steady state are designed to work for arrays of the class! This is useful to compare linear approximations with little effort.
+
+For detailed information on each method use the MATLAB help function for the class or for the single method. E.g.: “**help ODESCA_Linear**” or “**help ODESCA_Linear.METHODNAME**”
+
+## Bilinear
+### Properties
+
+| Name	             | Description                                                  | 
+| ------------------ | ------------------------------------------------------------ | 
+| A	             | Time continuous system matrix                                | 
+| B	             | Time continuous input matrix                                 | 
+| C	             | Output matrix                                                | 
+| D	             | Feedthrough matrix                                           | 
+| G	             | Matrix for input-input bilinearity                           | 
+| N	             | Matrix for input-state bilinearity                           | 
+| M	             | Matrix for state-state bilinearity                           | 
+| discreteSampleTime | Default sample time of the system the steady state refers to | 
+
+### Methods
+
+Methods for bilinear approximations are not implemented jet. 
+
+
