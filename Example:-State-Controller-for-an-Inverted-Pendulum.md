@@ -55,4 +55,4 @@ sys_lin.createFSF();
 ```
 This function creates a full state feedback controller with precompastion using the state space model of the linearized system calculated befor. The feedback matrix K and the prefilter matrix V are calculated inside the function. Finally the nonlinear system including the controller is created in simulink. 
 
-At this point the state controlle for the inverted pendulum is ready to use.  
+However, we allready created the whole system for you in Examples->Systems->State_Controller_Pendulum. Note, that you need to run the created script in order to run the Simulink model.
