@@ -250,7 +250,7 @@ The property **defaultSampleTime** is used as the sample time if a discrete syst
 
 Note that ALL properties are READ ONLY. So to modify them the methods of the object have to be used.
 
-For detailed information on each property use the MATLAB help function in the way “**help ODESCA_System.PROPERTYNAME**” (E.g.: use “**elp ODESCA_System.steadyStates**” to find out more about how the steady states are stored.)
+For detailed information on each property use the MATLAB help function in the way “**help ODESCA_System.PROPERTYNAME**” (E.g.: use “**Help ODESCA_System.steadyStates**” to find out more about how the steady states are stored.)
 
 ### Methods
 
