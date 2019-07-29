@@ -30,3 +30,29 @@ After we created and paramierzied all the components, we can now create an ODESC
 ```Matlab
 PendulumSys = ODESCA_System('MyPendulumSys',MyPendulum);
 ``` 
+For a more simple model of the pendulum, we remove the output 'Pendulum_Angle'. Therefor we use the following command:
+
+```Matlab
+PendulumSys.removeOutput('Pendulum_Angle');
+```
+## Linearization of the System
+
+For the creation of a state controller, we need to linearize the modeled system of the pendulum. At first we create a steadystate and afterwords the linearization. The approximation is only accurate close to the center of the series. To create a steadystate we assume the input u0 as [0,0,0,0]. The following command creates the steadystate around the input u0.
+
+```Matlab
+ss1 = PendulumSys.createSteadyState([0,0,0,0],0,'ss1');
+```
+As mention earlier, the next step is to linearize. In ODESCA it is quite simple to do so. We use the steasystate stored in ss1 on the command linearize as showing here.
+
+```Matlab
+sys_lin = ss1.linearize();
+```
+## Creation of the State Controller
+
+For creating a state controller we use the following function.
+```Matlab
+sys_lin.createFSF();
+```
+This function creates a full state feedback controller with precompastion using the state space model of the linearized system calculated befor. The feedback matrix K and the prefilter matrix V are calculated inside the function. Finally the nonlinear system including the controller is created in simulink. 
+
+At this point the state controlle for the inverted pendulum is ready to use.  
