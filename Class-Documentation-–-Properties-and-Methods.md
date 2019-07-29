@@ -38,10 +38,10 @@ The custom components are created by the user. They are representations of the d
 *  [System](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#System)
 The class System is used to combine components to a system and analyze it with mathematical approaches. Furthermore a nonlinear Simulink model can be created of the system. It is the only class in ODESCA which can be created directly by the user by calling the class constructor.
 
-*  [ControlAffineSystem](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#ControlAffineSystem)
+*  [ControlAffineSystem](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#Control_Affine_System)
 One important family of nonlinear systems are control-affine systems. They are linear on the input but nonlinear with respect to the state. A system created to a control-affine system is stored in this class.
 
-*  [SteadyState](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#SteadyState)
+*  [SteadyState](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#Steady_State)
 For the handling and analysis of a systems steady states ``(f(x,u) = 0!)`` the class called SteadyState is used. It is the representation of a system in a chosen steady state and provides the functionality to approximate the system around the steady state. This is useful to analyze the behavior of the System the steady state belongs to. A SteadyState cannot exist without its System, so if the system is deleted, the SteadyState is deleted too.
 
 *  [Approximation](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#Approximation)
@@ -221,7 +221,7 @@ A subpart of the system is the steady state. In this state the system is in an e
 ```
 xdot = f(x_0,u_0 )=0 !
 ```
-The steady states are used for linear analysis of the nonlinear system. Each steady state has a reference to the system it belongs to and a system has a list of all its steady states. The steady states are represented in the class [ODESCA_SteadyState](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#SteadyState) .
+The steady states are used for linear analysis of the nonlinear system. Each steady state has a reference to the system it belongs to and a system has a list of all its steady states. The steady states are represented in the class [ODESCA_SteadyState](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#Steady_State) .
 
 Use the methods createSteadyState() to create a new steady state for a system.  They can be deleted with the method removeSteadyState() or by calling the delete() method on the instance of a steady state.
 
@@ -258,4 +258,84 @@ For detailed information on each property use the MATLAB help function in the wa
 
 For detailed information on each method use the MATLAB help function for the class or for the single method. E.g.: “**help ODESCA_System**” or “**help ODESCA_System.METHODNAME**”
 
+## Control Affine System
 
+This class contains the control-affine representation of a nonlinear dynamic system. Using a coordinate neighborhood, a control-affine system has the form: 
+```
+xdot = f0(x) + ∑ fi(x) *  ui 
+```
+If the system equations are already in the control-affine form, the property approxflag is set to false. Otherwise, first order low passes with small time constant are added in order to get a control affine approximation. In this case, the property approxflag is set to true.
+
+This class can only be created with the method createControlAffineSystem() of the class ODESCA_System. An instance of this class belongs to an ODESCA_System instance at every time. If the instance is deleted, the instance of this class will be deleted too.
+
+### Properties
+
+| Name	     | Description                                                               | 
+| ---------- | ------------------------------------------------------------------------- | 
+| f0	     | Array with the part f0(x) of the symbolic equations for the state changes | 
+| f1	     | Array with the part f1(x) of the symbolic equations for the state changes | 
+| approxflag | Array with the Boolean variable that indicate if approximation was used   | 
+| system     | System that belongs to the created control-affine system                  | 
+
+The array f0 stores the equation parts form the initialized system which contains no inputs. Hence f1 stores the parts which contains inputs. As mentioned earlier, if the inputs are nonlinear, an approximation with a first order low pass is signaled through the approxflag. 
+
+### Methods
+Methods for control-affine system are not implemented jet. 
+
+## Steady State
+
+A steady state of a system is a state, where all the inputs and states (and therefore outputs) are constant over time:
+
+```
+xdot = f(x_0,u_0 ) = 0 !
+```
+In this state a nonlinear system can be analysed in many ways. With this class, approximation of a system in a steady state (like linearization, bilinearization, etc) can be calculated. These approximations can be used to perform analysis of a system in the steady state. A list of all approximations in the steady state is stored in the property approximations. The steady state and its approximations have references of each other.
+
+To create a steady state, the method createSteadyState(x0, u0) of the class ODESCA_System has to be called. It returns a new instance of the class steady state. 
+
+A steady state cannot exist without an instance of the class ODESCA_System. The steady state is always attached to the system and the system is always attached to the steady state. If the system is deleted, the steady state will be deleted too. 
+
+Note: The steady state is completely numeric, which means all parameters of a system have to be set in order to create a steady state! To create a symbolic linearization of a system, see the method ODESCA_System.symLinearize().
+
+The steady state has a flag called isStructuralValid, which determines if the steady state matches the structure of the system. It is true if the system has not changed after the steady state was created, otherwise the flag is false. For an invalid steady state, no approximations can be made. Some of the methods of the approximations might not work with an invalid steady state. 
+
+The ODESCA_SteadyState is a subclass of the MATLAB class handle so the instances is passed by reference and can be stored in variables. Note that if the instance of the class ODESCA_System, the steady state is attached to, is deleted, the steady state is deleted as well since a steady state without a system does not make sence.
+
+### Properties
+
+| Name	          | Description                                              |  
+| --------------- | -------------------------------------------------------- | 
+| name	          | Name of the steady state                                 | 
+| x0	          | Values of the states in the steady state                 | 
+| u0	          | Values of the inputs in the steady state                 | 
+| y0	          | Values of the outputs in the steady state                |
+| approximations  | Array of the system approximations at the steady state   |
+| system	  | System instance the steady state refers to               |
+| param	          | Parameter set of the system the steady state refers to   |
+| structuralValid | Flag to determine if the steady state is structural valid|
+| numericValid	  | Flag to determine if the steady state is numerical valid |
+
+The property **name** stores the name of the steady state. If it is not given while the creation, the steady state gets a default name. The properties **x0**, **u0** and **y0** store the values of the states, inputs and outputs for which the system is in a steady state. 
+The approximations of a system in a steady state are stored in the property **approximations**. The approximations can be created with the corresponding methods. If the steady state is deleted, all approximations are deleted as well and therefore aren’t useable anymore.
+The property **system** is a reference to the ODESCA_System instance the steady state belongs to. The property param holds the parameter structure of the system the steady state refers to at the point the steady state was created. 
+ The property **structuralValid** determines if the system the steady belongs to has changed structural (e.g.: remove of an output, switch of equations). In this case some functions like the approximation are not possible anymore. The property **numericalValid** determines if the given values for x0, u0 and y0 lead to a steady state of the system. If the values are not correct in a certain rang of precision, numerical problems can occur on the analysis of the steady state. A warning is thrown in this case.
+
+Note that ALL properties are READ ONLY. So to modify them the methods of the object have to be used.
+
+For detailed information on each property use the MATLAB help function in the way “**help ODESCA_SteadyState.PROPERTYNAME**” (E.g.: use “**help ODESCA_SteadyState.H**” to find out more about how the transfer functions are stored.)
+
+
+| Name	         | Description                                                    | 
+| -------------- | -------------------------------------------------------------- | 
+| isNumericValid | Checks if the steady state is numerically valid for the system | 
+| setName	 | Sets the name of the steady state                              | 
+| delete	 | Custom delete() method which overwrites the default delete()   | 
+
+The methods for the approximations are listed below:
+
+| Name	    | Description                                                          | 
+| --------- | -------------------------------------------------------------------- | 
+| linearize | Calculate the linear approximation of the system in the steady state | 
+| linear    | Returns the instances of the ODESCA_Linear class                     | 
+
+For detailed information on each method use the MATLAB help function for the class or for the single method. E.g.: “**help ODESCA_SteadyState**” or “**elp ODESCA_SteadyState.METHODNAME**”
