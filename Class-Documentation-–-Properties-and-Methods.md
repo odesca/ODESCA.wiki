@@ -55,21 +55,6 @@ This represents the bilinearization of a nonlinear dynamic system in a steady st
 
 Note that all class names of the tool ODESCA start with the name ``ODESCA_``. E.g.: the system class is called ``ODESCA_System`` 
 
-## Utilities
-
-In addition to the classes mentioned in the section above, the tool provides a number of utility functions which provide interfaces to other programs and some additional features. These features may have additional toolboxes or programs as requirement to be used.  They are grouped in the class ODESCA_Util where the utility functions are static methods which can be called without creating an instance of the class.
-
-For detailed help on all utility functions use the MATLAB help command (E.g.: for the function createNonlinearSimulinkModel type the command “help ODESAC_Util.createNonlinearSimulinkMode()” )
-
-List of all utility functions:
-
-| Name	                       | Description	                                              | Requirement     | 
-| ---------------------------- | ------------------------------------------------------------ | --------------- | 
-| createNonlinearSimulinkModel | Creates a Simulink model of the ODESCA_Systen instance	      | MATLAB Simulink | 
-| createNewComponentFile       | Starts a dialog to create a new custom component file from a template | None   | 
-| toPDF	                       | Creates a .pdf which documents a ODESCA_Object class in latex style | MiKTeX (v2.9) | 
-
-
 ## BaseClass
 
 The BaseClass, who could guess, is the base of all classes in ODESCA. It is abstract so it cannot be instantiated. Every other class in ODESCA is derived from this class. The main reason for the base class to exist is to keep track of the version number of ODESCA an instance of a class was create under. For this reason the class provides two hidden properties.
@@ -444,6 +429,22 @@ For detailed information on each method use the MATLAB help function for the cla
 
 ### Methods
 
-Methods for bilinear approximations are not implemented jet. 
+Methods for bilinear approximations are not implemented jet.
+
+# Utilities
+
+In addition to the classes mentioned in the section above, the tool provides a number of utility functions which provide interfaces to other programs and some additional features. These features may have additional toolboxes or programs as requirement to be used.  They are grouped in the class ODESCA_Util where the utility functions are static methods which can be called without creating an instance of the class.
+
+For detailed help on all utility functions use the MATLAB help command (E.g.: for the function createNonlinearSimulinkModel type the command “help ODESAC_Util.createNonlinearSimulinkMode()” )
+
+List of all utility functions:
+
+| Name	                       | Description	                                              | Requirement     | 
+| ---------------------------- | ------------------------------------------------------------ | --------------- | 
+| createNonlinearSimulinkModel | Creates a Simulink model of the ODESCA_Systen instance	      | MATLAB Simulink | 
+| createNewComponentFile       | Starts a dialog to create a new custom component file from a template | None   | 
+| toPDF	                       | Creates a .pdf which documents a ODESCA_Object class in latex style | MiKTeX (v2.9) | 
+
+ 
 
 
