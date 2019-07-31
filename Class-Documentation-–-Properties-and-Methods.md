@@ -12,46 +12,52 @@ Meaning of colors:
 
 ![Class_structure](https://github.com/odesca/ODESCA/blob/master/Documentation/Developer/ClassDiagramm_wCAS.jpg)
 
-*  [BaseClass](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#BaseClass) 
-This class is used to keed track of the ODESCA version an instance of a class was created in if it was saved and loaded again.
+*  [BaseClass](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#BaseClass) This class is used to keep track of the ODESCA version.
 
 *  [Object](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#Object)
-The class Object owns the properties and methods to store differential equationsystems of the form 
+This class stores the information about inputs, outputs and parameters including symbolic expressions, names and units.
+
+* [ODE](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#ODE)
+This class stores differential equation systems in the form 
 ``
 xdot 	= f(x,u)
 ``
 ``
 y    	= g(x,u)
-`` 
-in symbolic variables. Furthermore this class provides a system to handle the parameters in the equations and methods to organize the equation system. The classes Component and System are subclasses of Object. Therefore access to all public methods of the object class is granted.
-
-* [ODE](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#ODE)
-This class is the basic class for an ODE object. The class provides a system to handle parameters and methods to organize the equation system.
+``
+in symbolic variables. Furthermore, it provides a system to handle parameters and methods to organize the equation system.
 
 *  [Component](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#Component)
 The class provides functionality for the creation of differential equations and their parameters. 
-It is used as a super class for custom components which can be added to a System.
+It is used as a super class for custom components which can be added to an ODESCA_System.
 
 *  [CustomComponent](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#CustomComponent) 
-The custom components are created by the user. They are representations of the different parts of system and are used to define the differential equations which describe the dynamic behavior. After a custom component class was created it can be instanced, parameterized and added to a System instance. The class file for a new custom component can be create with the method “createNewComponentFile()” of the class ODESCA_Util. For more information on the utilities, see section [Creation of a custom component](https://github.com/odesca/ODESCA/wiki/Getting-Started/#Creation-of-a-custom-component).
+The custom components are created by the user. They are representations of the different parts of a system and are used to define the differential equations which describe the dynamic behavior. After a custom component class has been created, it can be instanced, parameterized and added to an ODESCA_System. The class file for a new custom component can be created using the method “createNewComponentFile()” of the class ODESCA_Util. For more information on the utilities, see section [Creation of a custom component](https://github.com/odesca/ODESCA/wiki/Getting-Started/#Creation-of-a-custom-component).
 
 *  [System](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#System)
-The class System is used to combine components to a system and analyze it with mathematical approaches. Furthermore a nonlinear Simulink model can be created of the system. It is the only class in ODESCA which can be created directly by the user by calling the class constructor.
+This class is used to combine ODESCA_Components to an ODESCA_System and analyze it with mathematical approaches. Furthermore, a nonlinear Simulink model can be created of the system. It is the only class in ODESCA which can be created directly by the user by calling the class constructor (except the ODESCA_CustomComponent, certainly).
 
 *  [ControlAffineSystem](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods#control-affine-system)
-One important family of nonlinear systems are control-affine systems. They are linear on the input but nonlinear with respect to the state. A system created to a control-affine system is stored in this class.
+This class contains the control affine representation of a nonlinear dynamic system. It stores differential equation systems in the form
+``
+xdot = f0(x)+f1(x)*u
+``
+``
+y    = g(x,u)
+``
+and can only be created out of an already created ODESCA_System.
 
 *  [SteadyState](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#Steady-State)
-For the handling and analysis of a systems steady states ``(f(x,u) = 0!)`` the class called SteadyState is used. It is the representation of a system in a chosen steady state and provides the functionality to approximate the system around the steady state. This is useful to analyze the behavior of the System the steady state belongs to. A SteadyState cannot exist without its System, so if the system is deleted, the SteadyState is deleted too.
+This class stores the states, inputs and outputs of a nonlinear system inside a steady state. An ODESCA_System can be linked to an infinite number of ODESCA_SteadyStates. An ODESCA_SteadyState cannot exist without its ODESCA_System, so if the ODESCA_System is deleted, the ODESCA_SteadyState is deleted, too.
 
 *  [Approximation](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#Approximation)
-All approximations which are attached to a SteadyState has to be subclasses of the class Approximation which mainly serves as an interface to ensure that all approximations provide certain methods and properties. An Approximations cannot exist without a SteadyState, so if the SteadyState is deleted, the approximations is deleted too.
+All approximations which are attached to an ODESCA_SteadyState (e.g. a linearized or bilinearized system) are subclasses of the class ODESCA_Approximation which mainly serves as an interface. An ODESCA_Approximation cannot exist without an ODESCA_SteadyState, so if the ODESCA_SteadyState is deleted, the ODESCA_Approximation is deleted too.
 
 *  [Linear](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#Linear)
-This class is a subclass of Approximation. It represents the linear behavior of a system at the steady state the instance of this class belongs to. This makes use of the state space object (ss) of the control system toolbox and adds and improves functionalities. The main use of this class is to perform a linear analysis of a system in a steady state.
+This class is a subclass of ODESCA_Approximation. It stores the matrices of a linear system which represents the linearized ODESCA_System in its steady state.
 
 *  [Bilinear](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#Bilinear)
-This represents the bilinearization of a nonlinear dynamic system in a steady state. The bilinearization is described with the matrices A, B, D, G, M and N.
+This class is a subclass of ODESCA_Approximation. It stores the matrices of a bilinear system which represents the bilinearized ODESCA_System in its steady state.
 
 Note that all class names of the tool ODESCA start with the name ``ODESCA_``. E.g.: the system class is called ``ODESCA_System`` 
 
