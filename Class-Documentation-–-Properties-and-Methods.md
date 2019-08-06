@@ -6,8 +6,8 @@ In this section the classes are documented with their methods and properties. On
 The tool is based on object-oriented classes.  
 Meaning of colors:
 *  Yellow: Classes provided by MATLAB
-*  Gray:   Abstract Classes, provide functionalities but cannot be instanced
-*  White:  Classes which can be instanced and be used by the User
+*  Gray:   Abstract Classes provide functionalities
+*  White:  These Classes may be instanced and used by the User
 *  Blue:   Representation of classes created by the User
 
 ![Class_structure](https://github.com/odesca/ODESCA/blob/master/Documentation/Developer/ClassDiagramm_wCAS.jpg)
@@ -29,13 +29,13 @@ in symbolic variables. Furthermore, it provides a system to handle parameters an
 
 *  [Component](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#Component)
 The class provides functionality for the creation of differential equations and their parameters. 
-It is used as a super class for custom components which can be added to an ODESCA_System.
+It is used as a super class for custom components which may also added to an ODESCA_System.
 
 *  [CustomComponent](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#CustomComponent) 
-The custom components are created by the user. They are representations of the different parts of a system and are used to define the differential equations which describe the dynamic behavior. After a custom component class has been created, it can be instanced, parameterized and added to an ODESCA_System. The class file for a new custom component can be created using the method “createNewComponentFile()” of the class ODESCA_Util. For more information on the utilities, see section [Creation of a custom component](https://github.com/odesca/ODESCA/wiki/Getting-Started/#Creation-of-a-custom-component).
+The custom components are created by the user. They represent the different parts of a system and are used to define the differential equations which describe the dynamic behavior. After a custom component class has been created, it can be instanced, parameterized and added to an ODESCA_System. To create a new class file for a new custom component the user may using the method “createNewComponentFile()” of the class ODESCA_Util. For more information on the utilities, see section [Creation of a custom component](https://github.com/odesca/ODESCA/wiki/Getting-Started/#Creation-of-a-custom-component).
 
 *  [System](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#System)
-This class is used to combine ODESCA_Components to an ODESCA_System and analyze it with mathematical approaches. Furthermore, a nonlinear Simulink model can be created of the system. It is the only class in ODESCA which can be created directly by the user by calling the class constructor (except the ODESCA_CustomComponent, certainly).
+This class is used to combine ODESCA_Components to an ODESCA_System and analyze it with mathematical approaches. Furthermore, a nonlinear Simulink model can be created of the system. ODESCA_System is created directly by the user.
 
 *  [ControlAffineSystem](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods#control-affine-system)
 This class contains the control affine representation of a nonlinear dynamic system. It stores differential equation systems in the form
@@ -45,25 +45,25 @@ xdot = f0(x)+f1(x)*u
 ``
 y    = g(x,u)
 ``
-and can only be created out of an already created ODESCA_System.
+and can only be created out of an existing ODESCA_System.
 
 *  [SteadyState](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#Steady-State)
-This class stores the states, inputs and outputs of a nonlinear system inside a steady state. An ODESCA_System can be linked to an infinite number of ODESCA_SteadyStates. An ODESCA_SteadyState cannot exist without its ODESCA_System, so if the ODESCA_System is deleted, the ODESCA_SteadyState is deleted, too.
+This class stores the states, inputs and outputs of a nonlinear system inside a steady state. Infinite number of ODESCA_SteadyStates are able to linked to an ODESCA_System. An ODESCA_SteadyState is not existing without its linked ODESCA_System. Hence ODESCA_SteadyState vanishes when ODESCA_System is deleted.
 
 *  [Approximation](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#Approximation)
-All approximations which are attached to an ODESCA_SteadyState (e.g. a linearized or bilinearized system) are subclasses of the class ODESCA_Approximation which mainly serves as an interface. An ODESCA_Approximation cannot exist without an ODESCA_SteadyState, so if the ODESCA_SteadyState is deleted, the ODESCA_Approximation is deleted too.
+All approximations attached to an ODESCA_SteadyState (e.g. a linearized or a bilinearized system) are subclasses of the class ODESCA_Approximation. ODESCA_Approximation mainly serves as an interface. An ODESCA_Approximation cannot exist without an ODESCA_SteadyState.
 
 *  [Linear](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#Linear)
-This class is a subclass of ODESCA_Approximation. It stores the matrices of a linear system which represents the linearized ODESCA_System in its steady state.
+This class is a subclass of ODESCA_Approximation. It stores the matrices of a linear system. The linear system represents the linearized ODESCA_System in its steady state.
 
 *  [Bilinear](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#Bilinear)
-This class is a subclass of ODESCA_Approximation. It stores the matrices of a bilinear system which represents the bilinearized ODESCA_System in its steady state.
+This class is a subclass of ODESCA_Approximation. It stores the matrices of a bilinear system. The bilinear system represents the bilinearized ODESCA_System in its steady state.
 
-Note that all class names of the tool ODESCA start with the name ``ODESCA_``. E.g.: the system class is called ``ODESCA_System`` 
+Note all class names of the tool ODESCA start with the name ``ODESCA_``. E.g.: the system class is called ``ODESCA_System``. 
 
 ## BaseClass
 
-The BaseClass, who could guess, is the base of all classes in ODESCA. It is abstract so it cannot be instantiated. Every other class in ODESCA is derived from this class. The main reason for the base class to exist is to keep track of the version number of ODESCA an instance of a class was create under. For this reason the class provides two hidden properties.
+The BaseClass is the base of all classes in ODESCA and cannot be instantiated. Every other class in ODESCA is derived from this class. The main reason for the base class to exist is to keep track of the version number of ODESCA an instance of a class was create under. For this reason the class provides two hidden properties.
 
 ### Properties
 
@@ -72,13 +72,12 @@ The BaseClass, who could guess, is the base of all classes in ODESCA. It is abst
 | version                | Version of ODESCA the instance of the class was first created in | 
 | classDefinitionVersion | Current version of ODESCA (version of the class definition)      |   
  
-The two properties are hidden which means they do NOT appear in the list of properties, but trust me, they are there! The properties have a public get access. 
-
+The properties have a public get access. 
 Note, that the listed properties of the BaseClass have no own help site.
 
 ## Object   
 
-The class ODESCA_Object is the absolute base for all other classes in the tool. It provides the possibility to store everything needed to describe nonlinear differential equations, like the states, inputs, outputs, parameters and the equations themselves.  It provides methods to modify the parameters and equations of the object (e.g. switch the order of inputs) and methods to get information about the object. 
+The class ODESCA_Object is the absolute base for all other classes in the tool. It provides the possibility to store everything needed to describe nonlinear differential equations, like the states, inputs, outputs and parameters. It provides methods to modify the parameters of the object and methods to get information about the object. 
 
 This class is abstract so no instance can be created. It is meant to be the super class for the classes ODESCA_Component and ODESCA_System.
 
@@ -108,14 +107,13 @@ all components of the equations (states, inputs, parameters) have to be stored a
 
 The names of the states are stored in the array **stateNames** and the symbolic variables representing the states are stored in the array x (e.g. x = [x1, x2, x3 …]) at the same position as the corresponding name. 
 The inputs are stored in the same way: **inputNames** stores the names and u stores the corresponding symbolic variables (e.g. u = [u1, u2, u3 …]). 
-The names of the outputs are stored in the array **outputNames**. There are no symbolic variables for the outputs because they do not appear inside the equations. The equations of the outputs are stored in the array g at the same position as the names in the output name array. 
-The equations which describe the change of the states (xdot) are stored in the array f where the position corresponds to the state with the same position in the state name array.
+The names of the outputs are stored in the array **outputNames**. There are no symbolic variables for the outputs because they do not appear inside the equations.
 The parameters are stored in the structure **param** where the name of each field is the name of the parameter and the given value is stored in the field. The symbolic representation of each parameter is stored in the array **p** where the position corresponds to the order of the fields (first symbolic parameter corresponds to the first field of the structure). The symbolic parameters have the same name as the parameters in the structure. 
 The physical units of the components are stored as strings in the arrays **stateUnits**, **inputUnits**, **outputUnits** and **paramUnits** where the position corresponds to the arrays with the names. The units are mandatory even though the correctness of the strings as physical units cannot be checked.
 
-Note that ALL properties are READ ONLY. So to modify them the methods of the object have to be used.
+Note that ALL properties are READ ONLY. For modification use the methods of the object.
 
-For detailed information on each property use the MATLAB help function in the way “**help ODESCA_Object.PROPERTYNAME**” (E.g.: use “help ODESCA_Object.param” to find out more about how the parameters are stored.)
+For detailed information on each property use the MATLAB help function in the way “**help ODESCA_Object.PROPERTYNAME**” (E.g.: use “help ODESCA_Object.param” to get more informations about how the parameters are stored.)
 
 
 ### Methods
@@ -134,42 +132,43 @@ For detailed information on each method use the MATLAB help function for the cla
 
 ## ODE
 
-This class is meant to be used as superclass and not to be instanced itself. The protected properties are meant to changed inside a sub class in a way depending on the function of the subclass.
+ODE is short for ordinary differential equations. This class is the basic class for an ODESCA_Object. The Class provides a system to handle parameters and methods to organize the equation system. This class is used as a superclass.
 
 ### Properties
 
-| Name          | Description   | 
-| ------------- |-------------| 
-| f             | Stores the symbolic equations which describe the change of states | 
+| Name          | Description                                                           | 
+| ------------- |---------------------------------------------------------------------- | 
+| f             | Stores the symbolic equations which describe the change of states     | 
 | g             | Stores the symbolic equations which describe the output of the system | 
 
+The equations of the outputs are stored in the array g. The equations describing the change of the states (xdot) are stored in the array f. The protected properties are meant to changed inside a sub class in a way depending on the function of the subclass.
+
 ### Methods
-| Name                    | Description                                                   |
-| ----------------------- | ------------------------------------------------------------- |
-|calculateNumericEquations| Calculates the numeric equations if all parameters are set    |
-|copyElement	          | Copy the element entirely                                     |
-|show	                  | Shows the equations, states, inputs, outputs and parameters of the object|
-|setAllParamAsInput	  | Sets all parameters as inputs of the object                   |
-|setParamAsInput	  | Sets the specified parameter as an input of the object        |
-|switchInputs	          | Switches two inputs                                           |
-|switchOutputs	          | Switches two outputs                                          |
-|switchStates	          | Switches two states                                           |
-|getSymbolicStructure	  | Gets the symbolic structure                                   |
+
+| Name                    | Description                                                               |
+| ----------------------- | ------------------------------------------------------------------------- |
+|calculateNumericEquations| Calculates the numeric equations if all parameters are set                |
+|copyElement	          | Copy the element entirely                                                 |
+|show	                  | Shows the equations, states, inputs, outputs and parameters of the object |
+|setAllParamAsInput	  | Sets all parameters as inputs of the object                               |
+|setParamAsInput	  | Sets the specified parameter as an input of the object                    |
+|switchInputs	          | Switches two inputs                                                       |
+|switchOutputs	          | Switches two outputs                                                      |
+|switchStates	          | Switches two states                                                       |
+|getSymbolicStructure	  | Gets the symbolic structure                                               |
 
 ## Component 
 
 The class ODESCA_Component is a child of the class ODESCA_Object. It is used to create the nonlinear differential equations, inputs, outputs, states and parameters. The creation of these parts may depend on so called construction parameters defined in the component.
 
-Instances of subclasses of the ODESCA_Component class can be added to systems (see ODESCA_System.addComponent()). 
-Note that the class ODESCA_Component itself is ABSTRACT so it cannot be initialized directly. Use the utility function ODESCA_Util.createNewComponentFile to create new custom components. 
+Instances of subclasses of the ODESCA_Component class may be added to systems (see ODESCA_System.addComponent()). 
+Note that the class ODESCA_Component itself is abstract so it cannot be initialized directly. Use the utility function ODESCA_Util.createNewComponentFile to create new custom components. 
 For detailed information on the creation of custom components see chapter [Creation of a custom component](https://github.com/odesca/ODESCA/wiki/Getting-Started#creation-of-a-custom-component) in this wiki.
 
-If an instance of a subclass of the ODESCA_Component class (e.g.: the class “Pipe” which is a subclass of “ODESCA_Component”) is created and has construction parameters, none of the fields except of the construction parameters are filled. This is because the creation of the content depends on the construction parameters (e.g.: the number of nodes used to simulate the behavior of a pipe). So to create the equations, states, inputs, outputs and parameters the construction parameters have to be set! 
-After all construction parameters are set, the equations can be calculated. To do so, use the method tryCalculateEquations(). If the equations have been created, this method returns the logical value true. If the construction parameters are not set, the method does not calculate anything and returns the logical value false. After the method is called successfully, the component is fully initialized. 
+If an instance of a subclass of the ODESCA_Component class (e.g.: the class “Pipe” is a subclass of “ODESCA_Component”) is created and has construction parameters, none of the fields except of the construction parameters are filled. The reason for this is the creation of the content depends on the construction parameters (e.g.: the number of nodes used to simulate the behavior of a pipe). To create the equations, states, inputs, outputs and parameters the construction parameters need to be set first. 
+After all construction parameters are set, the equations can be calculated. A component without construction parameters will be fully initialized on the creation of the instance.
 
-A component without construction parameters will be fully initialized on the creation of the instance.
-
-Note that it is not necessary to call this method before a component is added to a system but the process of adding the component will fail if there are unset construction parameters.
+Note the process of adding the component will fail if there are unset construction parameters.
 
 This class inherits from ODESCA_Object. Therefore, it is passed by reference and can be copied.
 
@@ -183,7 +182,7 @@ This class inherits from ODESCA_Object. Therefore, it is passed by reference and
 The structure **constructionParam** stores all parameters which are needed in the process of creating the equations, inputs, outputs and states. E.g.: A pipe always contains the same equations but the number of states depends on the number of nodes the model uses. Therefore, if a pipe is being modeled, ‘nodes’ would be set as a construction parameter. These construction parameters have to be set before the equations are created.
 The property **FLAG_EquationsCalculated** determines if the equations have been created already. It is set false before the calculation and changed to true afterwards.
 
-Note that ALL properties are READ ONLY. So to modify them the methods of the object have to be used
+Note that ALL properties are READ ONLY. For modification use the methods of the object.
 
 For detailed information on each property use the MATLAB help function in the way “**help ODESCA_Component.PROPERTYNAME**” (E.g.: use “help ODESCA_Component.constructionParam” to find out more about how the construction parameters are stored.)
 
@@ -230,7 +229,7 @@ The class ODESCA_System inherits from ODESCA_Object. Therefore it is passed by r
 
 The property **defaultSampleTime** is used as the sample time if a discrete system is created without providing a sample time. The array **components** stores the names of all components which have been added to the system. In the property **steadyStates** all steady states linked to the system are stored.
 
-Note that ALL properties are READ ONLY. So to modify them the methods of the object have to be used.
+Note that ALL properties are READ ONLY. For modification use the methods of the object.
 
 For detailed information on each property use the MATLAB help function in the way “**help ODESCA_System.PROPERTYNAME**” (E.g.: use “**Help ODESCA_System.steadyStates**” to find out more about how the steady states are stored.)
 
@@ -320,7 +319,7 @@ The approximations of a system in a steady state are stored in the property **ap
 The property **system** is a reference to the ODESCA_System instance the steady state belongs to. The property param holds the parameter structure of the system the steady state refers to at the point the steady state was created. 
  The property **structuralValid** determines if the system the steady belongs to has changed structural (e.g.: remove of an output, switch of equations). In this case some functions like the approximation are not possible anymore. The property **numericalValid** determines if the given values for x0, u0 and y0 lead to a steady state of the system. If the values are not correct in a certain rang of precision, numerical problems can occur on the analysis of the steady state. A warning is thrown in this case.
 
-Note that ALL properties are READ ONLY. So to modify them the methods of the object have to be used.
+Note that ALL properties are READ ONLY. For modification use the methods of the object.
 
 For detailed information on each property use the MATLAB help function in the way “**help ODESCA_SteadyState.PROPERTYNAME**” (E.g.: use “**help ODESCA_SteadyState.H**” to find out more about how the transfer functions are stored.)
 
