@@ -90,8 +90,6 @@ This class is abstract so no instance can be created. It is meant to be the supe
 | param         | Structure that stores the parameters used in the equations with their current value |
 | p             | Array that stores the symbolic counterparts for the parameters                      | 
 | paramUnits    | Cell array that stores the units of the parameters                                  |
-| f             | Array with the symbolic equations for the state changes                             |
-| g             | Array with the symbolic equations for the outputs                                   |
 | x             | Array with the symbolic states of the system                                        |
 | u             | Array with the symbolic inputs of the system                                        |
 | stateNames    | Cell array that stores the names of the states                                      |
@@ -124,20 +122,13 @@ For detailed information on each property use the MATLAB help function in the wa
 
 | Name                      | Description                                                              | 
 | ------------------------- | ------------------------------------------------------------------------ | 
-| calculateNumericEquations | Calculates the numeric equations if all parameters are set               | 
 | checkParam                | Checks if all parameters are set to a value                              |
 | getInfo                   | Creates structure with information about states, inputs and outputs      | 
 | getParam                  | Returns the values and names of the parameters as cell arrays            |
-| getSymbolicStructure      | Creates a structure with the symbolic variables of the system            |
 | isValidSymoblic           | Checks if all symbolic variables are part of the object                  |
-| show                      | Shows the equations, states, inputs, outputs and parameters of the object|
-| setAllParamAsInput        | Sets all parameters as inputs of the object                              |
 | setName                   | Sets the name of the instance                                            |
 | setParam                  | Sets a parameter to a scalar numeric value or the empty                  |
-| setParamAsInput           | Sets the specified parameters as an input of the object                  | 
-| switchInputs              | Switches two inputs                                                      |
-| switchOutputs             | Switches two outputs                                                     |
-| switchStates              | Switches two states                                                      |
+
 
 For detailed information on each method use the MATLAB help function for the class or for the single method. E.g.: “**help ODESCA_Object**” or “**help ODESCA_Object.METHODNAME**”
 
@@ -245,20 +236,25 @@ For detailed information on each property use the MATLAB help function in the wa
 
 ### Methods
 
-| Name	                    | Description                                                        | 
-| ------------------------- | ------------------------------------------------------------------ | 
-| addComponent	            | Adds a component to the system                                     |  
-| addSystem	            | Adds the given system to the existing                              | 
-| connectInput	            | Substitutes the chosen input with a symbolic expression            | 
-| createControlaffineSystem | Creates a control-affine system out of the equations of the system | 
-| createMatlabFunction	    | Creates a Matlab functions out of the equations of the system      | 
-| createSteadyState	    | Creates a new ODESCA_SteadyState and links it to the system        | 
-| removeOutput	            | Removes an output from the system                                  | 
-| removeSteadyState	    | Removes a steady state and its link to the system                  | 
-| renameComponent	    | Renames a component within a system                                | 
-| setDefaultSampleTime	    | Sets the default sample time of the system                         | 
-| simulateStep	            | Simulates a step in the nonlinear system                           | 
-| symLinearize	            | Linearize the equations symbolically                               | 
+| Name	                      | Description                                                        | 
+| --------------------------- | ------------------------------------------------------------------ | 
+| addComponent	              | Adds a component to the system                                     |  
+| addSystem	              | Adds the given system to the existing                              |
+| calculateValidSteadyStates  | Calculates all valid steady states and links them to the system    |
+| connectInput	              | Substitutes the chosen input with a symbolic expression            | 
+| createControlaffineSystem   | Creates a control-affine system out of the equations of the system | 
+| createMatlabFunction	      | Creates a Matlab functions out of the equations of the system      |
+| createNonlinearSimulinkModel| Creates a Simulink model of the ODESCA_System instance             |
+| createSteadyState	      | Creates a new ODESCA_SteadyState and links it to the system        |
+| createPIDController         | Creates a PID controller for MIMO systems and links it to the nonlinear simulink model |
+| equalizeParam               | Equalizes parameter values in the same units                       |
+| findSteadyState             | Method to find steady states, can retrun one, multiple or no results |
+| removeOutput	              | Removes an output from the system                                  | 
+| removeSteadyState	      | Removes a steady state and its link to the system                  | 
+| renameComponent	      | Renames a component within a system                                | 
+| setDefaultSampleTime	      | Sets the default sample time of the system                         | 
+| simulateStep	              | Simulates a step in the nonlinear system                           | 
+| symLinearize	              | Linearize the equations symbolically                               | 
 
 For detailed information on each method use the MATLAB help function for the class or for the single method. E.g.: “**help ODESCA_System**” or “**help ODESCA_System.METHODNAME**”
 
@@ -395,7 +391,11 @@ The instances of the class have to belong to a steady state. If the steady state
 | C	            | Output matrix                                                | 
 | D	            | Feedthrough matrix                                           |  
 | Ad	            | Time discrete system matrix                                  | 
-| Bd	            | Time discrete input matrix                                   | 
+| Bd	            | Time discrete input matrix                                   |
+| K                 | State feedback gain                                          |
+| L                 | Observer feedback gain                                       |
+| V                 | Precompensation matrix                                       |
+| form              | Form of the system matrices (canonical forms or normal forms)|
 | discreteSampleTime| Default sample time of the system the steady state refers to | 
 | ss	            | State space model of the linearization                       | 
 | tf	            | transfer functions of the linearization                      | 
