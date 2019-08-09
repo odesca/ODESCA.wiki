@@ -203,11 +203,11 @@ The class ODESCA_System is the most important class for the user. It is used to 
 
 The system class is used directly by creating an instance of it. After initializing a new instance, one or more components can be added and connected. Furthermore, it is possible to add other systems. 
 
-By adding a component or system, all the equations, states, inputs, outputs and parameters are added to the existing arrays. This means, if there has been a change inside an instance of a component after it was added to a system, the change will not affect the system.
+By adding a component or system, all the equations, states, inputs, outputs and parameters are added to the existing arrays. By this means, changes inside an instance of a component, after adding to a system, will not affect the system. 
 
 Note that the name of a component is added to all states, inputs, outputs and parameters when the component is added to the system. This is necessary for the tool to work correctly and the prevention of name conflicts. 
 
-It is possible to rename a component after adding it to a system. This is useful when combining two systems owning some components with the same name. Otherwise these components will be renamed.
+It is possible to rename a component after adding to a system, to avoid name conflicts. This is could be the case by combining two systems owning some components with the same name. Otherwise these components will be renamed.
 
 The utility functions provide a possibility to create a nonlinear Simulink model from the system. For more information on utility functions see the chapter [Utility](https://github.com/odesca/ODESCA/wiki/Getting-Started#Utilities).
 
@@ -231,7 +231,8 @@ The property **defaultSampleTime** is used as the sample time if a discrete syst
 
 Note that ALL properties are READ ONLY. For modification use the methods of the object.
 
-For detailed information on each property use the MATLAB help function in the way “**help ODESCA_System.PROPERTYNAME**” (E.g.: use “**Help ODESCA_System.steadyStates**” to find out more about how the steady states are stored.)
+For detailed information on each property use the MATLAB help function in the way “**help ODESCA_System.PROPERTYNAME**” (E.g.: use “**Help ODESCA_System.steadyStates**” to get more informations about how the steady states are stored.)
+
 
 ### Methods
 
@@ -283,22 +284,23 @@ Methods for control-affine system are not implemented jet.
 
 ## Steady State
 
-A steady state of a system is a state, where all the inputs and states (and therefore outputs) are constant over time:
+A steady state of a system is a state, where all the inputs and states (and thereby outputs) are constant over time:
 
 ```
 xdot = f(x_0,u_0 ) = 0 !
 ```
-In this state a nonlinear system can be analysed in many ways. With this class, approximation of a system in a steady state (like linearization, bilinearization, etc) can be calculated. These approximations can be used to perform analysis of a system in the steady state. A list of all approximations in the steady state is stored in the property approximations. The steady state and its approximations have references of each other.
+In this state a nonlinear system can be analysed in many ways. Approximations of a system in a steady state (like linearization, bilinearization, etc) can be calculated. These approximations can be used to perform analysis of a system in the steady state. A list of all approximations in the steady state is stored in the property approximations. The steady state and its approximations have references of each other.
 
-To create a steady state, the method createSteadyState(x0, u0) of the class ODESCA_System has to be called. It returns a new instance of the class steady state. 
+To create a steady state, the method createSteadyState(x0, u0) of the class ODESCA_System need to be used. It returns a new instance of the class steady state. 
 
-A steady state cannot exist without an instance of the class ODESCA_System. The steady state is always attached to the system and the system is always attached to the steady state. If the system is deleted, the steady state will be deleted too. 
 
-Note: The steady state is completely numeric, which means all parameters of a system have to be set in order to create a steady state! To create a symbolic linearization of a system, see the method ODESCA_System.symLinearize().
+Logically a steady state cannot exist without an instance of the class ODESCA_System. Therefor if the system is deleted, the steady state will be deleted too. 
 
-The steady state has a flag called isStructuralValid, which determines if the steady state matches the structure of the system. It is true if the system has not changed after the steady state was created, otherwise the flag is false. For an invalid steady state, no approximations can be made. Some of the methods of the approximations might not work with an invalid steady state. 
+Note: The steady state is completely numeric, hence all parameters of a system have to be set in order to create a steady state! To create a symbolic linearization of a system, see the method ODESCA_System.symLinearize().
 
-The ODESCA_SteadyState is a subclass of the MATLAB class handle so the instances is passed by reference and can be stored in variables. Note that if the instance of the class ODESCA_System, the steady state is attached to, is deleted, the steady state is deleted as well since a steady state without a system does not make sence.
+The steady state has a flag called isStructuralValid. It determines the steady state matches the structure of the system. If the system has no changes after the steady state was created, it is set true. Otherwise the flag is set false. For an invalid steady state, no approximations can be made. Some of the methods of the approximations might not work with an invalid steady state. 
+
+The ODESCA_SteadyState is a subclass of the MATLAB class handle so the instances is passed by reference and can be stored in variables.
 
 ### Properties
 
@@ -404,21 +406,29 @@ The property ss stores a state space object (ss) of the control system toolbox. 
 
 ### Methods
 
-| Name	            | Description                                            | 
-| ----------------- | ------------------------------------------------------ | 
-| bodeplot	    | Plots the bode diagram for the linearization           | 
-| nyquistplot	    | Plots the nyquist diagram for the linearization        | 
-| stepplot	    | Plots the step response for the linearization          | 
-| sAsymptoticStable | Checks if the linearizations are asymptotically stable | 
-| isObservable	    | Checks if the linearizations are controllable          | 
-| isControllable    | Checks if the linearizations are observable            | 
-| discretize	    | Calculates the discrete linear matrices                | 
-
+| Name	                   | Description                                                  | 
+| ------------------------ | ------------------------------------------------------------ | 
+| bodeplot	           | Plots the bode diagram for the linearization                 |
+| createFSF                | Creates a full state feedback controller                     |
+| createKalmanFilter       | Creates a kalman filter                                      |
+| createLQR                | Creates a linear quadradic controller                        |
+| createLuenbergerObserver | Creates a Luenberger observer                                |
+| discretize	           | Calculates the discrete linear matrices                      | 
+| isAsymptoticStable       | Checks if the linearizations are asymptotically stable       |
+| isObservable	           | Checks if the linearizations are controllable                | 
+| isControllable           | Checks if the linearizations are observable                  | 
+| nyquistplot	           | Plots the nyquist diagram for the linearization              | 
+| stepplot	           | Plots the step response for the linearization                |
+| toCCF                    | Creates the controllable canonical form of the linear system |
+| toOCF                    | Creates the observable canonical form of the linear system   |
+ 
 NOTE: The methods of the class steady state are designed to work for arrays of the class! This is useful to compare linear approximations with little effort.
 
 For detailed information on each method use the MATLAB help function for the class or for the single method. E.g.: “**help ODESCA_Linear**” or “**help ODESCA_Linear.METHODNAME**”
 
 ## Bilinear
+This class represents the bilinearization of a nonlinear dynamic system in a steady state. The bilinearisation is described with the matices A, B, C, D, G, M and N.
+
 ### Properties
 
 | Name	             | Description                                                  | 
