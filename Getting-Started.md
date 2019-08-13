@@ -13,7 +13,7 @@ In the following sections the four steps are described in more detail with examp
 
 # Creation of a custom component
 
-For the creation and parameterization of the differential equations, components are needed. These components (E.g.: Pipes, Sensors, etc.) all have unique equations which have to be modeled.  For this purpose a sub class of ODESCA_Component has to be created. To generate a custom component, use the utility funtion
+For the creation and parameterization of the differential equations, components are needed. These components (E.g.: Pipes, Sensors, etc.) all have unique equations which have to be modeled.  For this purpose a sub class of ODESCA_Component has to be created. To generate a custom component, use the utility function
 
 ```Matlab
 ODESCA_Util.createNewComponentFile()
@@ -28,7 +28,7 @@ Inside the file there are three sections which are marked as “User editable”
 
 ## Definition of construction parameters
 
-In this section every numeric variable necessary to create the equations can be defined in the array constructionParamNames. The names of the construction parameters have to be in this array as strings. For the example system the RC-element needs no construction parameters. Array and parameter area would looks like below.
+In this section every numeric variable necessary to create the equations can be defined in the array constructionParamNames. The names of the construction parameters have to be in this array as strings. For the example system the RC-element needs no construction parameters. Array and parameter area would look like below.
 
 ```Matlab
 %==============================================================
@@ -50,9 +50,7 @@ PARAMNAME is the name given to the construction parameters in the first section.
 
 ## Definition of equations components
 
-In the second section the states, inputs, outputs and parameters of the system have to be defined in the arrays stateNames, stateUnits, inputNames, inputUnits, outputNames, outputUnits, paramNames and paramUnits.
-For each of these groups the names and the units have to be written to the arrays as strings. The number of units has to match the number of names. 
-Each component need to have at least one output. Arrays can be empty if no states, no inputs or no parameters are required. 
+In the second section the states, inputs, outputs and parameters of the system have to be defined in the arrays stateNames, stateUnits, inputNames, inputUnits, outputNames, outputUnits, paramNames and paramUnits. For each of these groups the names and the units have to be written to the arrays as strings. The number of units has to match the number of names. Each component need to have at least one output. Arrays can be empty if no states, no inputs or no parameters are required. 
 
 In the case of a RC-element, it could look like this:
 
@@ -78,8 +76,7 @@ paramUnits  = {'Ohm', 'Farad'};
 
 ## Definition of equations
 
-In section three equations for state changes (f) and equations for outputs (g) of the component are created. 
-To define these equations, the arrays f and g of the superior class ODESCA_Component have to be accessed. 
+In section three equations for state changes (f) and equations for outputs (g) of the component are created. To define these equations, the arrays f and g of the superior class ODESCA_Component have to be accessed. 
 
 For the state equations use the command 
 ```Matlab
@@ -140,7 +137,7 @@ setConstructionParam(paramName, value)
 ```
 After all construction parameters have been set, component will be filled with the states, inputs, outputs, parameters and equations. For this purpose, a method called 
 ```Matlab
-tryCalculateEquations 
+tryCalculateEquations() 
 ``` 
 is called internally, which checks, if the equations are created correctly in the class. If a component does not have construction parameters, the component will be filled when an instance of it is created.
 
@@ -208,7 +205,7 @@ Now that the system is created, it can be analyzed. Furthermore, a nonlinear Sim
 ```Matlab
 createNonlinearSimulinkModel(system, options)
 ```
-of the systen class:
+of the system class:
 ```Matlab
 sys.createNonlinearSimulinkModel()
 ```
@@ -239,7 +236,7 @@ The method creates a linear approximation and adds it to the steady state.
 
 Note: To create a linear approximation, the control system toolbox has to be available. If it is not, the method will throw an error. 
 
-To get all linearization of the steady states, use the method linear() which returns the linearizations in an array.
+To get all linearization of the steady states, use the method linear() which returns the linearization's in an array.
 ```Matlab
 lin = linear(SteadyState)
 ```
