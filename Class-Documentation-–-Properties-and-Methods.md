@@ -236,25 +236,25 @@ For detailed information on each property use the MATLAB help function in the wa
 
 ### Methods
 
-| Name	                      | Description                                                        | 
-| --------------------------- | ------------------------------------------------------------------ | 
-| addComponent	              | Adds a component to the system                                     |  
-| addSystem	              | Adds the given system to the existing                              |
-| calculateValidSteadyStates  | Calculates all valid steady states and links them to the system    |
-| connectInput	              | Substitutes the chosen input with a symbolic expression            | 
-| createControlaffineSystem   | Creates a control-affine system out of the equations of the system | 
-| createMatlabFunction	      | Creates a Matlab functions out of the equations of the system      |
-| createNonlinearSimulinkModel| Creates a Simulink model of the ODESCA_System instance             |
-| createSteadyState	      | Creates a new ODESCA_SteadyState and links it to the system        |
+| Name	                      | Description                                                                            | 
+| --------------------------- | -------------------------------------------------------------------------------------- | 
+| addComponent	              | Adds a component to the system                                                         |  
+| addSystem	              | Adds the given system to the existing                                                  |
+| calculateValidSteadyStates  | Calculates all valid steady states and links them to the system                        |
+| connectInput	              | Substitutes the chosen input with a symbolic expression                                | 
+| createControlaffineSystem   | Creates a control-affine system out of the equations of the system                     | 
+| createMatlabFunction	      | Creates a Matlab functions out of the equations of the system                          |   
+| createNonlinearSimulinkModel| Creates a Simulink model of the ODESCA_System instance                                 |
+| createSteadyState	      | Creates a new ODESCA_SteadyState and links it to the system                            |
 | createPIDController         | Creates a PID controller for MIMO systems and links it to the nonlinear simulink model |
-| equalizeParam               | Equalizes parameter values in the same units                       |
-| findSteadyState             | Method to find steady states, can retrun one, multiple or no results |
-| removeOutput	              | Removes an output from the system                                  | 
-| removeSteadyState	      | Removes a steady state and its link to the system                  | 
-| renameComponent	      | Renames a component within a system                                | 
-| setDefaultSampleTime	      | Sets the default sample time of the system                         | 
-| simulateStep	              | Simulates a step in the nonlinear system                           | 
-| symLinearize	              | Linearize the equations symbolically                               | 
+| equalizeParam               | Equalizes parameter values in the same units                                           |
+| findSteadyState             | Method to find steady states, can retrun one, multiple or no results                   |
+| removeOutput	              | Removes an output from the system                                                      | 
+| removeSteadyState	      | Removes a steady state and its link to the system                                      | 
+| renameComponent	      | Renames a component within a system                                                    | 
+| setDefaultSampleTime	      | Sets the default sample time of the system                                             | 
+| simulateStep	              | Simulates a step in the nonlinear system                                               | 
+| symLinearize	              | Linearize the equations symbolically                                                   | 
 
 For detailed information on each method use the MATLAB help function for the class or for the single method. E.g.: “**help ODESCA_System**” or “**help ODESCA_System.METHODNAME**”
 
@@ -293,7 +293,6 @@ In this state a nonlinear system can be analysed in many ways. Approximations of
 
 To create a steady state, the method createSteadyState(x0, u0) of the class ODESCA_System need to be used. It returns a new instance of the class steady state. 
 
-
 Logically a steady state cannot exist without an instance of the class ODESCA_System. Therefor if the system is deleted, the steady state will be deleted too. 
 
 Note: The steady state is completely numeric, hence all parameters of a system have to be set in order to create a steady state! To create a symbolic linearization of a system, see the method ODESCA_System.symLinearize().
@@ -316,7 +315,7 @@ The ODESCA_SteadyState is a subclass of the MATLAB class handle so the instances
 | structuralValid | Flag to determine if the steady state is structural valid|
 | numericValid	  | Flag to determine if the steady state is numerical valid |
 
-The property **name** stores the name of the steady state. If it is not given while the creation, the steady state gets a default name. The properties **x0**, **u0** and **y0** store the values of the states, inputs and outputs for which the system is in a steady state. 
+The property **name** stores the name of the steady state. If it is not given while creation, the steady state designated a default name. The properties **x0**, **u0** and **y0** store the values of the states, inputs and outputs for which the system is in a steady state. 
 The approximations of a system in a steady state are stored in the property **approximations**. The approximations can be created with the corresponding methods. If the steady state is deleted, all approximations are deleted as well and therefore aren’t useable anymore.
 The property **system** is a reference to the ODESCA_System instance the steady state belongs to. The property param holds the parameter structure of the system the steady state refers to at the point the steady state was created. 
  The property **structuralValid** determines if the system the steady belongs to has changed structural (e.g.: remove of an output, switch of equations). In this case some functions like the approximation are not possible anymore. The property **numericalValid** determines if the given values for x0, u0 and y0 lead to a steady state of the system. If the values are not correct in a certain rang of precision, numerical problems can occur on the analysis of the steady state. A warning is thrown in this case.
@@ -402,7 +401,8 @@ The instances of the class have to belong to a steady state. If the steady state
 | tf	            | transfer functions of the linearization                      | 
 
 The properties **A**, **B**, **C** and **D** store the system matrices of a LTI system. **Ad** and **Bd** store the time discrete counterparts of the A and B. The property discreteSampleTime stores the sample time with which the discrete matrices Ad and Bd where calculated.
-The property ss stores a state space object (ss) of the control system toolbox. It contains all information available in the system, the linearization’s steady state belongs to and is set up for the time continuous linear system. The property **tf** stores a transfer function object (tf) of the control system toolbox.
+The property ss stores a state space object (ss) of the control system toolbox. It contains all information available in the system, the linearization’s steady state belongs to and is set up for the time continuous linear system. The property **tf** stores a transfer function object (tf) of the control system toolbox. 
+The properties **K**, **L** and **V** store state feedback gain, observer feedback gain and the precompensation matrix. This are needed for create a observer or a full state feedback controller. 
 
 ### Methods
 
@@ -421,13 +421,24 @@ The property ss stores a state space object (ss) of the control system toolbox. 
 | stepplot	           | Plots the step response for the linearization                |
 | toCCF                    | Creates the controllable canonical form of the linear system |
 | toOCF                    | Creates the observable canonical form of the linear system   |
- 
+
+The method **bodeblot()** creates a bodeplot for the linearizations. It can take multiple name-value-pair arguments to specify the plotting behavior. Refer to [Getting Started](https://github.com/odesca/ODESCA/wiki/Getting-Started#analyzing-the-system) for an example on how to use bodeplot.
+
+For the creation of an full state feedback controller refer to [Example: State Controller for an Inverted Pendulum](https://github.com/odesca/ODESCA/wiki/Example:-State-Controller-for-an-Inverted-Pendulum).
+
 NOTE: The methods of the class steady state are designed to work for arrays of the class! This is useful to compare linear approximations with little effort.
 
 For detailed information on each method use the MATLAB help function for the class or for the single method. E.g.: “**help ODESCA_Linear**” or “**help ODESCA_Linear.METHODNAME**”
 
 ## Bilinear
-This class represents the bilinearization of a nonlinear dynamic system in a steady state. The bilinearisation is described with the matices A, B, C, D, G, M and N.
+The linearized model mentioned is sometimes inadequate, and there is a growing need for a better approximation of the nonlinear system when robust behaviour of nonlinear systems is required over the complete operating range. One method to deal with systems of this type 
+```
+xdot(t) = f0(x) + ∑ gi(x) *  ui(t)
+y(t)    = g(x)
+```
+is bilinearization. 
+
+This class represents the bilinearization of a nonlinear dynamic system in a steady state. The bilinearisation is described with the matrices A, B, C, D, G, M and N. 
 
 ### Properties
 
@@ -445,6 +456,9 @@ This class represents the bilinearization of a nonlinear dynamic system in a ste
 ### Methods
 
 Methods for bilinear approximations are not implemented jet.
+
+Refer to [Example: Bilinear Estimator for a Plate Heat Exchanger](https://github.com/odesca/ODESCA/wiki/Example:-Bilinear-Estimator-for-a-Plate-Heat-Exchanger) for a detail view on how to use a bilinear estimator. 
+
 
 # Utilities
 
