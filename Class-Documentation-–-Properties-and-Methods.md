@@ -48,13 +48,13 @@ y    = g(x,u)
 and can only be created out of an existing ODESCA_System.
 
 *  [SteadyState](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#Steady-State)
-This class stores the states, inputs and outputs of a nonlinear system inside a steady state. Infinite number of ODESCA_SteadyStates are able to linked to an ODESCA_System. An ODESCA_SteadyState is not existing without its linked ODESCA_System. Hence ODESCA_SteadyState vanishes when ODESCA_System is deleted.
+For the handling and analysis of a systems steady states (f(x,u) = 0!) the class called SteadyState is used. It is the representation of a system in a chosen steady state and provides the functionality to approximate the system around the steady state. This is useful to analyze the behavior of the System the steady state belongs to. ODESCA_SteadyState is not existing without its linked ODESCA_System. Hence ODESCA_SteadyState vanishes when ODESCA_System is deleted.
 
 *  [Approximation](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#Approximation)
-All approximations attached to an ODESCA_SteadyState (e.g. a linearized or a bilinearized system) are subclasses of the class ODESCA_Approximation. ODESCA_Approximation mainly serves as an interface. An ODESCA_Approximation cannot exist without an ODESCA_SteadyState.
+All approximations attached to a ODESCA_SteadyState (e.g. a linearized or a bilinearized system) are subclasses of the class ODESCA_Approximation. ODESCA_Approximation mainly serves as an interface. ODESCA_Approximation cannot exist without  ODESCA_SteadyState.
 
 *  [Linear](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#Linear)
-This class is a subclass of ODESCA_Approximation. It stores the matrices of a linear system. The linear system represents the linearized ODESCA_System in its steady state.
+This class is a subclass of Approximation. It represents the linear behavior of a system at the steady state the instance of this class belongs to. This makes use of the state space object (ss) of the control system toolbox and adds and improves functionalities. The main use of this class is to perform a linear analysis of a system in a steady state.
 
 *  [Bilinear](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#Bilinear)
 This class is a subclass of ODESCA_Approximation. It stores the matrices of a bilinear system. The bilinear system represents the bilinearized ODESCA_System in its steady state.
@@ -63,7 +63,7 @@ Note all class names of the tool ODESCA start with the name ``ODESCA_``. E.g.: t
 
 ## BaseClass
 
-The BaseClass is the base of all classes in ODESCA and cannot be instantiated. Every other class in ODESCA is derived from this class. The main reason for the base class to exist is to keep track of the version number of ODESCA an instance of a class was create under. For this reason the class provides two hidden properties.
+The BaseClass is the base of all classes in ODESCA and cannot be instantiated. Every other class in ODESCA is derived from this class. The main reason for the base class to exist is to keep track of the version number of ODESCA an instance of a class was create under. For this reason, the class provides two hidden properties.
 
 ### Properties
 
@@ -73,7 +73,11 @@ The BaseClass is the base of all classes in ODESCA and cannot be instantiated. E
 | classDefinitionVersion | Current version of ODESCA (version of the class definition)      |   
  
 The properties have a public get access. 
-Note, that the listed properties of the BaseClass have no own help site.
+
+The two properties are hidden which means they do NOT appear in the list of properties, but trust me, they are there! The properties have a public get access. 
+The difference between version and classDefinitionVersion shows up after an instance which was saved to a .mat file is loaded. The property version is set at the first initialization of a class and never changes afterwards. The property classDefinitionVersion always matches the current ODESCA version. So if an instance of a class is created, the two properties have the same value. If an instance was saved and loaded in a later ODESCA version, the version is still the same as when it was saved but the classDefinitionVersion has changed. This properties can help with problems occurring after an instance is loaded from a .mat file.
+
+Note, that the listed properties of the BaseClass have no own help side.
 
 ## Object   
 
@@ -221,6 +225,8 @@ Use the methods createSteadyState() to create a new steady state for a system.  
 
 The class ODESCA_System inherits from ODESCA_Object. Therefore it is passed by reference and can be copied. Note that on creating a copy of the system, all steady states are copied and do not depend on the original instance of ODESCA_System.
 
+### Properties
+
 | Name	            | Description                                             | 
 | ----------------- | ------------------------------------------------------- | 
 | components	    | Names of components which have been added to the system | 
@@ -295,7 +301,7 @@ To create a steady state, the method createSteadyState(x0, u0) of the class ODES
 
 Logically a steady state cannot exist without an instance of the class ODESCA_System. Therefor if the system is deleted, the steady state will be deleted too. 
 
-Note: The steady state is completely numeric, hence all parameters of a system have to be set in order to create a steady state! To create a symbolic linearization of a system, see the method ODESCA_System.symLinearize().
+Note: The steady state is completely numeric; hence all parameters of a system have to be set in order to create a steady state! To create a symbolic linearization of a system, see the method ODESCA_System.symLinearize().
 
 The steady state has a flag called isStructuralValid. It determines the steady state matches the structure of the system. If the system has no changes after the steady state was created, it is set true. Otherwise the flag is set false. For an invalid steady state, no approximations can be made. Some of the methods of the approximations might not work with an invalid steady state. 
 
@@ -317,8 +323,7 @@ The ODESCA_SteadyState is a subclass of the MATLAB class handle so the instances
 
 The property **name** stores the name of the steady state. If it is not given while creation, the steady state designated a default name. The properties **x0**, **u0** and **y0** store the values of the states, inputs and outputs for which the system is in a steady state. 
 The approximations of a system in a steady state are stored in the property **approximations**. The approximations can be created with the corresponding methods. If the steady state is deleted, all approximations are deleted as well and therefore aren’t useable anymore.
-The property **system** is a reference to the ODESCA_System instance the steady state belongs to. The property param holds the parameter structure of the system the steady state refers to at the point the steady state was created. 
- The property **structuralValid** determines if the system the steady belongs to has changed structural (e.g.: remove of an output, switch of equations). In this case some functions like the approximation are not possible anymore. The property **numericalValid** determines if the given values for x0, u0 and y0 lead to a steady state of the system. If the values are not correct in a certain rang of precision, numerical problems can occur on the analysis of the steady state. A warning is thrown in this case.
+The property **system** is a reference to the ODESCA_System instance the steady state belongs to. The property param holds the parameter structure of the system the steady state refers to at the point the steady state was created. The property **structuralValid** determines if the system the steady belongs to has changed structural (e.g.: remove of an output, switch of equations). In this case some functions like the approximation are not possible anymore. The property **numericalValid** determines if the given values for x0, u0 and y0 lead to a steady state of the system. If the values are not correct in a certain rang of precision, numerical problems can occur on the analysis of the steady state. A warning is thrown in this case.
 
 Note that ALL properties are READ ONLY. For modification use the methods of the object.
 
@@ -398,11 +403,11 @@ The instances of the class have to belong to a steady state. If the steady state
 | form              | Form of the system matrices (canonical forms or normal forms)|
 | discreteSampleTime| Default sample time of the system the steady state refers to | 
 | ss	            | State space model of the linearization                       | 
-| tf	            | transfer functions of the linearization                      | 
+| tf	            | Transfer functions of the linearization                      | 
 
 The properties **A**, **B**, **C** and **D** store the system matrices of a LTI system. **Ad** and **Bd** store the time discrete counterparts of the A and B. The property discreteSampleTime stores the sample time with which the discrete matrices Ad and Bd where calculated.
 The property ss stores a state space object (ss) of the control system toolbox. It contains all information available in the system, the linearization’s steady state belongs to and is set up for the time continuous linear system. The property **tf** stores a transfer function object (tf) of the control system toolbox. 
-The properties **K**, **L** and **V** store state feedback gain, observer feedback gain and the precompensation matrix. This are needed for create a observer or a full state feedback controller. 
+The properties **K**, **L** and **V** store state feedback gain, observer feedback gain and the precompensation matrix. This are needed for create an observer or a full state feedback controller. 
 
 ### Methods
 
@@ -415,16 +420,16 @@ The properties **K**, **L** and **V** store state feedback gain, observer feedba
 | createLuenbergerObserver | Creates a Luenberger observer                                |
 | discretize	           | Calculates the discrete linear matrices                      | 
 | isAsymptoticStable       | Checks if the linearizations are asymptotically stable       |
-| isObservable	           | Checks if the linearizations are controllable                | 
 | isControllable           | Checks if the linearizations are observable                  | 
+| isObservable	           | Checks if the linearizations are controllable                | 
 | nyquistplot	           | Plots the nyquist diagram for the linearization              | 
 | stepplot	           | Plots the step response for the linearization                |
 | toCCF                    | Creates the controllable canonical form of the linear system |
 | toOCF                    | Creates the observable canonical form of the linear system   |
 
-The method **bodeblot()** creates a bodeplot for the linearizations. It can take multiple name-value-pair arguments to specify the plotting behavior. Refer to [Getting Started](https://github.com/odesca/ODESCA/wiki/Getting-Started#analyzing-the-system) for an example on how to use bodeplot.
+The method **bodeblot()** creates a bodeplot for the linearization's. It can take multiple name-value-pair arguments to specify the plotting behavior. Refer to [Getting Started](https://github.com/odesca/ODESCA/wiki/Getting-Started#analyzing-the-system) for an example on how to use bodeplot.
 
-For the creation of an full state feedback controller refer to [Example: State Controller for an Inverted Pendulum](https://github.com/odesca/ODESCA/wiki/Example:-State-Controller-for-an-Inverted-Pendulum).
+For the creation of a full state feedback controller refer to [Example: State Controller for an Inverted Pendulum](https://github.com/odesca/ODESCA/wiki/Example:-State-Controller-for-an-Inverted-Pendulum).
 
 NOTE: The methods of the class steady state are designed to work for arrays of the class! This is useful to compare linear approximations with little effort.
 
