@@ -2,7 +2,7 @@ In this example, we will develop a bilinear estimator for a plate heat exchanger
 
 ![PHEX](https://github.com/odesca/ODESCA/blob/master/Examples/Systems/Estimation_PHEX/PHEX.PNG)
 
-The state we want to estimate is the outlet temperature of the plate heat exchanger, which is the Secondary Heat Exchanger in the picture. Desining an appropriate estimator would make the omission of the outlet temperature sensor possible. In order to achieve that, it is necessary to design an observer which can estimate all states accurately. 
+The state we want to estimate is the outlet temperature of the plate heat exchanger, which is the Secondary Heat Exchanger in the picture. Designing an appropriate estimator would make the omission of the outlet temperature sensor possible. In order to achieve that, it is necessary to design an observer which can estimate all states accurately. 
 
 The estimator is based on a system model, which we need to set up first. In the interests of simplification, we can use a free body model which consists only of the PHEX, the sensors and the tubes which are located between the PHEX and the sensors.
 
@@ -31,7 +31,7 @@ PHEX_comp.setParam('HexArea', 0.216);
 PHEX_comp.setParam('RhoFluid', 998);
 PHEX_comp.setParam('cFluid', 4182);
 ```
-As you can read in the original paper, the thermal transmittance between primary and secondary side is given by a characteristic curve with three optimized parameters. This behaviour is also already modeled as an ODESCA_Component in the Examples folder with the name OCLib_HeatTransferFit. We will create this component now and set the parameters. Later, we will take care of the connection between the components.
+As you can read in the original paper, the thermal transmittance between primary and secondary side is given by a characteristic curve with three optimized parameters. This behavior is also already modeled as an ODESCA_Component in the Examples folder with the name OCLib_HeatTransferFit. We will create this component now and set the parameters. Later, we will take care of the connection between the components.
 ```Matlab
 HTF_phex = OCLib_HeatTransferFit('myHeatTransferFit');
 HTF_phex.setParam('c1', 6529);
