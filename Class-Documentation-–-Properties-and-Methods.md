@@ -438,7 +438,16 @@ y(t)    = g(x)
 ```
 is bilinearization. 
 
-This class represents the bilinearization of a nonlinear dynamic system in a steady state. The bilinearisation is described with the matrices A, B, C, D, G, M and N. 
+This class represents the bilinearization of a nonlinear dynamic system in a steady state. The bilinearisation is described with the matrices A, B, C, D, G, M and N. It has the form 
+``
+xdot = A*x + ∑(u_i * G_i * u) + ∑(u_i * N_i * x) + ∑(x_i * M_i * x) + B*u 
+y = C*x + D*u 
+``
+where m is the number of inputs and n is the number of states. The matrices A, B, C and D are equal to the matrices of a linear approximation.
+The matrices G, N and M take into account if different states and/or inputs are multiplied with each other in the nonlinear system equations. Hence a multiplication of a state or an input with itself would represent a nonlinearity, the corresponding matrix entries are 0.
+
+The instances of the class have to belong to a steady state. If the steady state the instance belongs to is deleted, the instance is deleted too.
+
 
 ### Properties
 
