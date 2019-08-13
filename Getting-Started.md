@@ -13,7 +13,7 @@ In the following sections the four steps are described in more detail with examp
 
 # Creation of a custom component
 
-For the creation and parameterization of the differential equations, components are needed. These components (E.g.: Pipes, Sensors, etc.) all have unique equations which have to be modeled.  For this purpose a sub class of ODESCA_Component has to be created. To generate a custom component, use the utility function
+For the creation and parameterization of the differential equations, components are needed. These components (E.g.: Pipes, Sensors, etc.) all have unique equations which have to be modeled.  For this purpose, a sub class of ODESCA_Component has to be created. To generate a custom component, use the utility function
 
 ```Matlab
 ODESCA_Util.createNewComponentFile()
@@ -22,7 +22,7 @@ This method will open a dialog for the creation of a new component file.
 
 ![DiolageMatlab](https://github.com/odesca/Documentation/blob/master/Pictures-UserGuide/ODESCA_Util-createNewComponentFile(RC-element).PNG)
 
-After setting a name in the section Name, for example "RCelement", a loaction for the save location need to specified. By default the location of example components is shown. The file should open automatically by clicking on the "Create Component" button.
+After setting a name in the section Name, for example "RCelement", a location for the save location need to specified. By default the location of example components is shown. The file should open automatically by clicking on the "Create Component" button.
 
 Inside the file there are three sections which are marked as “User editable” where the differential equations system has to be described. Note that every change outside these sections (aside of the renaming of the file described above) may lead to an invalid component.
 
@@ -40,9 +40,9 @@ constructionParamNames = {};
 %==============================================================
 
 ```
-In general if no construction parameters are needed, the array has to be empty.
+In general, if no construction parameters are needed, the array has to be empty.
 
-The construction parameters can be accessed in the two sections below. They are stored in a structure which is part of the superior class ODESCA_Component. To access these parameters use the command 
+The construction parameters can be accessed in the two sections below. They are stored in a structure which is part of the superior class ODESCA_Component. To access these parameters, use the command 
 ```Matlab
 obj.constructionParam.PARAMNAME
 ```
@@ -87,8 +87,8 @@ and for the output equations use the command
 obj.g(NUM) =  
 ```
 NUM is the number of the input in the arrays stateNames and inputNames. 
-Avoiding an error the number of equations should match the number of states and the number of outputs defined in the second section.
-Equations are defined symbolically using the symbolic variables [x1, x2 , …] for the states, the symbolic variables [u1, u2, …] for the inputs and symbolic variables with the names of the parameters for the parameters. Symbolic variables that are not states, inputs or parameters, should not be part of the equations.  
+Avoiding an error, the number of equations should match the number of states and the number of outputs defined in the second section.
+Equations are defined symbolically using the symbolic variables [x1, x2, …] for the states, the symbolic variables [u1, u2, …] for the inputs and symbolic variables with the names of the parameters for the parameters. Symbolic variables that are not states, inputs or parameters, should not be part of the equations.  
 
 There are two ways to access these symbolic variables:
 First is to access them on the component itself by calling the arrays
