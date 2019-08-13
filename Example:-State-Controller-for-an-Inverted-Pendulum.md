@@ -3,7 +3,7 @@ In order to develop a state controller, a system is needed.
 
 ## Creation of the Components
 
-The pendulum is already modeled as an ODESCA_Component. It is placed in the folder Examples->Components with the name OCLib_Pendulum. More informations on how to create a custom component, please refer to out [Getting Started Section](https://github.com/odesca/ODESCA/wiki/Getting-Started).
+The pendulum is already modeled as an ODESCA_Component. It is placed in the folder Examples->Components with the name OCLib_Pendulum. More informations on how to create a custom component, please refer to out [Getting Started section](https://github.com/odesca/ODESCA/wiki/Getting-Started).
 
 Having modeled the pendulum, we are able to create an instance of it.
 
@@ -25,12 +25,12 @@ MyPendulum.setParam('g',9.81);
 
 ## Creation of the System
 
-After we created and paramierzied all the components, we can now create an ODESCA_System. To initialze the system with the pendulum use the following expresssion:
+After we created and parametrized all the components, we can now create an ODESCA_System. To initialize the system with the pendulum, use the following expression:
 
 ```Matlab
 PendulumSys = ODESCA_System('MyPendulumSys',MyPendulum);
 ``` 
-For a more simple model of the pendulum, we remove the output 'Pendulum_Angle'. Therefor we use the following command:
+For a simpler model of the pendulum, we remove the output 'Pendulum_Angle'. Therefor we use the following command:
 
 ```Matlab
 PendulumSys.removeOutput('Pendulum_Angle');
@@ -42,17 +42,17 @@ For the creation of a state controller, we need to linearize the modeled system 
 ```Matlab
 ss1 = PendulumSys.createSteadyState([0,0,0,0],0,'ss1');
 ```
-As mention earlier, the next step is to linearize. In ODESCA it is quite simple to do so. We use the steasystate stored in ss1 on the command linearize as showing here.
+As mention earlier, the next step is to linearize. In ODESCA it is quite simple to do so. We use the steadystate stored in ss1 on the command linearize as showing here.
 
 ```Matlab
 sys_lin = ss1.linearize();
 ```
 ## Creation of the State Controller
 
-For creating a state controller we use the following function.
+For creating a state controller, we use the following function.
 ```Matlab
 sys_lin.createFSF();
 ```
-This function creates a full state feedback controller with precompastion using the state space model of the linearized system calculated befor. The feedback matrix K and the prefilter matrix V are calculated inside the function. Finally the nonlinear system including the controller is created in simulink. 
+This function creates a full state feedback controller with precompastion using the state space model of the linearized system calculated befor. The feedback matrix K and the prefilter matrix V are calculated inside the function. Finally, the nonlinear system including the controller is created in Simulink. 
 
-However, we allready created the whole system for you in Examples->Systems->State_Controller_Pendulum. Note, that you need to run the created script in order to run the Simulink model.
+However, we already created the whole system for you in Examples->Systems->State_Controller_Pendulum. Note, that you need to run the created script in order to run the Simulink model.
