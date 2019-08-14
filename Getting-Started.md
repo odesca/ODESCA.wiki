@@ -22,7 +22,7 @@ This method will open a dialog for the creation of a new component file.
 
 ![DiolageMatlab](https://github.com/odesca/Documentation/blob/master/Pictures-UserGuide/ODESCA_Util-createNewComponentFile(RC-element).PNG)
 
-After setting a name in the section Name, for example "RCelement", a location for the save location need to specified. By default the location of example components is shown. The file should open automatically by clicking on the "Create Component" button.
+After setting a name in the section Name, for example "RCelement", a location for the save location need to specified. By default, the location of example components is shown. The file should open automatically by clicking on the "Create Component" button.
 
 Inside the file there are three sections which are marked as “User editable” where the differential equations system has to be described. Note that every change outside these sections (aside of the renaming of the file described above) may lead to an invalid component.
 
@@ -124,7 +124,7 @@ For a detailed example on how a component may look like, see the example “Exam
 
 # Creating instances of the components and parameterize them
 
-After the creation of the custom component class files, instances of these classes can be created. In a new skript called "RCSystem" these instances can be modified and parameterized before they are added to a system.
+After the creation of the custom component class files, instances of these classes can be created. In a new script called "RCSystem" these instances can be modified and parameterized before they are added to a system.
 
 ```Matlab
 RC = RCelement('RC1')
@@ -220,7 +220,7 @@ For more clarification, scripts with detailed comments that create systems can b
 
 After a system with all components is created, system can be analyzed mathematically. One way to do this is to create steady states. In a steady state the system is in an equilibrium which means the inputs and states are constant: f(x0, u0) = 0
 
-To create a steady state the constant inputs u0 and the constant states x0 of the steady state have to be used in the method 
+To create a steady state, the constant inputs u0 and the constant states x0 of the steady state have to be used in the method 
 ```Matlab
 createSteadyState(x0, u0, name)
 ```
@@ -256,7 +256,7 @@ Another example is the analysis of the stability which can be done easily for al
 ```Matlab
 lin.isAsymptoticStable()
 ```
-The method returns an array where each entry corresponds to the linearization in the array lin. 1 means asymptotic stable. In the same way the abbility to control and to observe can be checked with the following command:
+The method returns an array where each entry corresponds to the linearization in the array lin. 1 means asymptotic stable. In the same way the ability to control and to observe can be checked with the following command:
 
 ```Matlab
 stable = lin.isAsymptoticStable()
