@@ -117,7 +117,7 @@ The physical units of the components are stored as strings in the arrays **state
 
 Note that ALL properties are READ ONLY. For modification use the methods of the object.
 
-For detailed information on each property use the MATLAB help function in the way “**help ODESCA_Object.PROPERTYNAME**” (E.g.: use “help ODESCA_Object.param” to get more informations about how the parameters are stored.)
+For detailed information on each property use the MATLAB help function in the way “**help ODESCA_Object.PROPERTYNAME**” (E.g.: use “help ODESCA_Object.param” to get more information about how the parameters are stored.)
 
 
 ### Methods
@@ -237,7 +237,7 @@ The property **defaultSampleTime** is used as the sample time if a discrete syst
 
 Note that ALL properties are READ ONLY. For modification use the methods of the object.
 
-For detailed information on each property use the MATLAB help function in the way “**help ODESCA_System.PROPERTYNAME**” (E.g.: use “**Help ODESCA_System.steadyStates**” to get more informations about how the steady states are stored.)
+For detailed information on each property use the MATLAB help function in the way “**help ODESCA_System.PROPERTYNAME**” (E.g.: use “**Help ODESCA_System.steadyStates**” to get more information about how the steady states are stored.)
 
 
 ### Methods
@@ -295,7 +295,7 @@ A steady state of a system is a state, where all the inputs and states (and ther
 ```
 xdot = f(x_0,u_0 ) = 0 !
 ```
-In this state a nonlinear system can be analysed in many ways. Approximations of a system in a steady state (like linearization, bilinearization, etc) can be calculated. These approximations can be used to perform analysis of a system in the steady state. A list of all approximations in the steady state is stored in the property approximations. The steady state and its approximations have references of each other.
+In this state a nonlinear system can be analyzed in many ways. Approximations of a system in a steady state (like linearization, bilinearization, etc) can be calculated. These approximations can be used to perform analysis of a system in the steady state. A list of all approximations in the steady state is stored in the property approximations. The steady state and its approximations have references of each other.
 
 To create a steady state, the method createSteadyState(x0, u0) of the class ODESCA_System need to be used. It returns a new instance of the class steady state. 
 
@@ -436,7 +436,7 @@ NOTE: The methods of the class steady state are designed to work for arrays of t
 For detailed information on each method use the MATLAB help function for the class or for the single method. E.g.: “**help ODESCA_Linear**” or “**help ODESCA_Linear.METHODNAME**”
 
 ## Bilinear
-The linearized model mentioned is sometimes inadequate, and there is a growing need for a better approximation of the nonlinear system when robust behaviour of nonlinear systems is required over the complete operating range. One method to deal with systems of this type 
+The linearized model mentioned is sometimes inadequate, and there is a growing need for a better approximation of the nonlinear system when robust behavior of nonlinear systems is required over the complete operating range. One method to deal with systems of this type 
 ```
 xdot(t) = f0(x) + ∑ gi(x) *  ui(t)
 y(t)    = g(x)
