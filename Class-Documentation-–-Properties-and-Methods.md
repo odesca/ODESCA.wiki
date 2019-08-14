@@ -480,10 +480,10 @@ In addition to the classes mentioned in the section above, the tool provides a n
 
 List of all utility functions:
 
-| Name	                       | Description	                                              | Requirement     | 
-| ---------------------------- | ------------------------------------------------------------ | --------------- | 
-| createNewComponentFile       | Starts a dialog to create a new custom component file from a template | None   | 
-| toPDF	                       | Creates a .pdf which documents a ODESCA_Object class in latex style | MiKTeX (v2.9) | 
+| Name	                 | Description	                                                         | Requirement   | 
+| ---------------------- | --------------------------------------------------------------------- | ------------- | 
+| createNewComponentFile | Starts a dialog to create a new custom component file from a template | None          | 
+| toPDF	                 | Creates a .pdf which documents a ODESCA_Object class in latex style   | MiKTeX (v2.9) | 
 
  
 
