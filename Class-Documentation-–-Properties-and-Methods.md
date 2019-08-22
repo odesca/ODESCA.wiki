@@ -10,7 +10,7 @@ Meaning of colors:
 *  White:  These Classes may be instanced and used by the User
 *  Blue:   Representation of classes created by the User
 
-![Class_structure](https://github.com/odesca/ODESCA/blob/master/Documentation/Developer/ClassDiagramm_wCAS.jpg)
+![Class_structure](https://github.com/odesca/Documentation/blob/master/ClassDiagramm.jpg)
 
 *  [BaseClass](https://github.com/odesca/ODESCA/wiki/Class-Documentation-%E2%80%93-Properties-and-Methods/#BaseClass) This class is used to keep track of the ODESCA version.
 
