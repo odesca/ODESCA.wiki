@@ -1,6 +1,6 @@
 In this example, we will develop a bilinear estimator for a plate heat exchanger (PHEX) which is inspired by the work of Grunert et al. from 2015 ([DOI](https://doi.org/10.1109/CCA.2015.7320673)). You can see the scheme of the whole heating appliance in the following picture.
 
-![PHEX](https://github.com/odesca/ODESCA/blob/master/Examples/Systems/Estimation_PHEX/PHEX.PNG)
+![PHEX](https://github.com/odesca/Developer-Documentation/blob/master/Pictures-UserGuide/PHEX.PNG)
 
 The state we want to estimate is the outlet temperature of the plate heat exchanger, which is the Secondary Heat Exchanger in the picture. Designing an appropriate estimator would make the omission of the outlet temperature sensor possible. In order to achieve that, it is necessary to design an observer which can estimate all states accurately. 
 
