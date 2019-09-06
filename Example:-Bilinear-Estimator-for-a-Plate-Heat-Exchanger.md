@@ -127,6 +127,7 @@ PHEX_sys_bilin.steadyState.system.components
 will give you the names of all components linked to the system.
 
 ## Creation of the Estimator
+
 For the common LQE (linear quadratic estimation) approach, only the linear parts of the system are considered to calculate the feedback matrix L. The weights Q and R are chosen as unity matrices with decreased values of R to achieve higher observer gains. The lqr function of matlab can be applied to the dual system for calculating the observer gain.
 ```Matlab
 Q = eye(9,9);
