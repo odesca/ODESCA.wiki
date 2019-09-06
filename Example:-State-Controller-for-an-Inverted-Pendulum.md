@@ -50,8 +50,8 @@ ODESCA already provides a function that creates a full state feedback controller
 ```Matlab
 Pendulum_sys_lin.createFSF();
 ```
-However, executing the previous command, we get a warning saying that calculating a precompensation matrix did not succeed due to different I/O dimensions. Having two outputs but only one input in the system, the well known formula for calculating the precompensation matrix fails. So, the Simulink model is created without precompensation, which is not a problem here because the setpoint of the angle is zero.
+However, executing the previous command, we get a warning saying that calculating a precompensation matrix did not succeed due to different I/O dimensions. Having two outputs but only one input in the system, the well known formula for calculating the precompensation matrix fails. So, the Simulink model is created without precompensation, which is not a problem here because the setpoint of the angle is zero, so we only need precompensation for the position.
 
-However, we already created the whole system for you in Examples->Systems->FSF_Pendulum. 
+We already created the whole system for you in Examples->Systems->FSF_Pendulum. 
 
-TODO
+As you can see, the system can perform a step in the position of the cart and the angle still stays zero. Uncontrolled by just applying an impulse on the force to change the position, the pendulum leaves its unstable equilibrium.
