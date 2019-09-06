@@ -1,58 +1,57 @@
-In this example we will develop a state controller for an inverted pendulum. The inverted pendulum is an example commonly found in textbooks and research literature. Its popularity derives in part from the fact that it is unstable without control. Furthermore, the dynamics of the system are nonlinear. The task of the state controller is to balance the pendulum, by applying a force to the cart that the pendulum is attached to. 
-In order to develop a state controller, a system is needed. 
+In this example we will develop a full state feedback controller for an inverted pendulum. The inverted pendulum is an example commonly found in textbooks and research literature. Its popularity derives in part from the fact that it is unstable without control. Furthermore, the dynamics of the system are nonlinear. The task of the full state feedback controller is to balance the pendulum by applying a force to the cart that the pendulum is attached to. 
+In order to develop this controller, a system model is needed. 
 
 ## Creation of the Components
 
-The pendulum is already modeled as an ODESCA_Component. It is placed in the folder Examples->Components with the name OCLib_Pendulum. More information's on how to create a custom component, please refer to out [Getting Started section](https://github.com/odesca/ODESCA/wiki/Getting-Started).
+The pendulum is already modeled as an ODESCA_Component. You can find it in the folder Examples->Components with the name OCLib_Pendulum. If you need help creating a custom component, please refer to our [Getting Started Section](https://github.com/odesca/ODESCA/wiki/Getting-Started).
 
 Having modeled the pendulum, we are able to create an instance of it.
 
 ```Matlab
-MyPendulum = OCLib_Pendulum('Pendulum');
+Pendulum_comp = OCLib_Pendulum('myPendulum');
 ```
-In the next step we will complete the component by setting all parameters. M0 and M1 describe the mass of the cart respectively the weight at the end of the pendulum. For these parameters we set 4 kg and 0.36 kg. The length to pendulum center of mass l_s is 0.451 m. Theta, mass moment of inertia of the pendulum, is set to 0.08433 kg*m^2. 10 kg/s we set for the speed proportional friction constant Fr. For the gravity g and the coefficient of friction for pendulum we set 9.81 m/s^2 and 0,00145 kgm^2/s.
-
-It should look similar to this:
+In the next step we will complete the component by setting all the parameters.
 ```Matlab
-MyPendulum.setParam('M0',4);
-MyPendulum.setParam('M1',.36);
-MyPendulum.setParam('l_s',.451);
-MyPendulum.setParam('theta',.08433);
-MyPendulum.setParam('Fr',10);
-MyPendulum.setParam('C',.00145);
-MyPendulum.setParam('g',9.81);
+Pendulum_comp.setParam('M0',4);                 % mass of the cart
+Pendulum_comp.setParam('M1',.36);               % mass of the pendulum
+Pendulum_comp.setParam('l_s',.451);             % length from suspension to center of mass of the pendulum
+Pendulum_comp.setParam('theta',.08433);         % moment of inertia
+Pendulum_comp.setParam('Fr',10);                % speed proportional friction constant of the cart
+Pendulum_comp.setParam('C',.00145);             % friction coefficient of the pendulum
+Pendulum_comp.setParam('g',9.81);               % gravity
 ```
 
 ## Creation of the System
 
-After we created and parametrized all the components, we can now create an ODESCA_System. To initialize the system with the pendulum, use the following expression:
-
+After we created and parametrized the component, we can now create an ODESCA_System. The system consists of only one component, which we can already add in the constructor of the ODESCA_System:
 ```Matlab
-PendulumSys = ODESCA_System('MyPendulumSys',MyPendulum);
+Pendulum_sys = ODESCA_System('myPendulumSystem',Pendulum_comp)
 ``` 
-For a simpler model of the pendulum, we remove the output 'Pendulum_Angle'. Therefor we use the following command:
+If you take a look at the system now, you should see 4 states, 1 input, 2 outputs and 7 parameters.
 
-```Matlab
-PendulumSys.removeOutput('Pendulum_Angle');
-```
 ## Linearization of the System
 
-For the creation of a state controller, we need to linearize the modeled system of the pendulum. At first we create a steadystate and afterwards the linearization. The approximation is only accurate close to the center of the series. To create a steadystate we assume the input u0 as [0,0,0,0]. The following command creates the steadystate around the input u0.
+For the creation of a full state feedback controller, we need a linear approximation of the nonlinear system. The approximation is only accurate close to the center of the series. We want to linearize the system at the unstable equilibrium because we want to use the controller to stay exactly in this position.
 
+First, we need to create an ODESCA_SteadyState which is the base for the creation of a system approximation such as the linearization. If (x0,u0) is no valid steady state, the creation of an ODESCA_SteadyState will display a warning. The function _linearize_ finally creates an instance of the class ODESCA_Linear.
 ```Matlab
-ss1 = PendulumSys.createSteadyState([0,0,0,0],0,'ss1');
+ss = Pendulum_sys.createSteadyState([0,0,0,0],0,'mySteadyState');
+Pendulum_sys_lin = ss.linearize();
 ```
-As mention earlier, the next step is to linearize. In ODESCA it is quite simple to do so. We use the steadystate stored in ss1 on the command linearize as showing here.
-
+All the different classes (ODESCA_Component, ODESCA_System, ODESCA_SteadyState, ODESCA_Linear) are still connected to each other so that it is always distinct, which system belongs to which approximation et cetera. For example 
 ```Matlab
-sys_lin = ss1.linearize();
+Pendulum_sys_lin.steadyState.system.components
 ```
-## Creation of the State Controller
+will give you the names of all components linked to the system.
 
-For creating a state controller, we use the following function.
+## Creation of the Full State Feedback Controller
+
+ODESCA already provides a function that creates a full state feedback controller with precompastion using the state space model of the linearized system calculated before. The feedback matrix K and the precompensation matrix V are calculated inside the function. Finally, the nonlinear system including the controller is created in Simulink.
 ```Matlab
-sys_lin.createFSF();
+Pendulum_sys_lin.createFSF();
 ```
-This function creates a full state feedback controller with precompastion using the state space model of the linearized system calculated before. The feedback matrix K and the prefilter matrix V are calculated inside the function. Finally, the nonlinear system including the controller is created in Simulink. 
+However, executing the previous command, we get a warning saying that calculating a precompensation matrix did not succeed due to different I/O dimensions. Having two outputs but only one input in the system, the well known formula for calculating the precompensation matrix fails. So, the Simulink model is created without precompensation, which is not a problem here because the setpoint of the angle is zero.
 
-However, we already created the whole system for you in Examples->Systems->State_Controller_Pendulum. Note, that you need to run the created script in order to run the Simulink model.
+However, we already created the whole system for you in Examples->Systems->FSF_Pendulum. 
+
+TODO
