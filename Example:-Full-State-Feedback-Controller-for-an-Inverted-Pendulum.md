@@ -1,4 +1,8 @@
-In this example we will develop a full state feedback controller for an inverted pendulum. The inverted pendulum is an example commonly found in textbooks and research literature. Its popularity derives in part from the fact that it is unstable without control. Furthermore, the dynamics of the system are nonlinear. The task of the full state feedback controller is to balance the pendulum by applying a force to the cart that the pendulum is attached to. 
+In this example we will develop a full state feedback controller for an inverted pendulum, which is shown in the following picture. 
+
+![Pendulum](https://github.com/odesca/Developer-Documentation/blob/master/Pictures-UserGuide/Pendel.PNG)
+
+The inverted pendulum is an example commonly found in textbooks and research literature. Its popularity derives in part from the fact that it is unstable without control. Furthermore, the dynamics of the system are nonlinear. The task of the full state feedback controller is to balance the pendulum by applying a force to the cart that the pendulum is attached to. 
 In order to develop this controller, a system model is needed. 
 
 ## Creation of the Components
