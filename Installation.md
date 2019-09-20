@@ -15,7 +15,7 @@ The base tool will work with these three licenses. However, there are some funct
 
 The installation is accomplished as follows.
 
-1. Download the [latest release](https://github.com/odesca/ODESCA/archive/v1.0.zip).
+1. Download the [latest release](https://github.com/odesca/ODESCA/archive/v1.1.zip).
 
 2. Unzip the package to a location your choice.
 
